@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cn-flashcard-v3';
+const CACHE_NAME = 'cn-flashcard-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

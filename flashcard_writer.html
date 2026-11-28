@@ -646,6 +646,92 @@
       background: rgba(56, 189, 248, 0.16);
       color: #38bdf8;
     }
+
+    /* Round Banner & Summary */
+    .round-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 13px;
+      color: #fde68a;
+    }
+
+    .round-banner.show {
+      display: flex;
+    }
+
+    .round-summary-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 14px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .round-summary-box.visible {
+      display: flex;
+    }
+
+    .round-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .round-stat-card {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--card-border);
+    }
+
+    .round-stat-card .num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .round-stat-card .lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .round-stat-card.known .num {
+      color: var(--accent-green);
+    }
+
+    .round-stat-card.missed .num {
+      color: var(--accent-amber);
+    }
+
+    .missed-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .missed-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -685,6 +771,12 @@
       </div>
     </div>
 
+    <!-- Banner Vòng ôn tập -->
+    <div class="round-banner" id="writerRoundBanner">
+      <span id="writerRoundBannerText"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="writerRoundBannerActions"></div>
+    </div>
+
     <!-- Khu vực Flashcard + Bảng Vẽ Tay -->
     <div class="card">
       <div class="flashcard-grid">
@@ -698,7 +790,7 @@
             </div>
 
             <!-- Hộp câu hỏi -->
-            <div class="prompt-box" style="margin-top: 12px;">
+            <div class="prompt-box" id="promptBox" style="margin-top: 12px;">
               <div class="prompt-label" id="promptInstruction">Hãy nghe & viết chữ Hán tương ứng vào bảng bên phải</div>
               <div class="prompt-meaning" id="promptMeaning">...</div>
               <div class="prompt-pinyin-hint" id="promptPinyinHint"></div>
@@ -745,8 +837,22 @@
             </div>
           </div>
 
+          <!-- Tổng kết vòng học -->
+          <div class="round-summary-box" id="writerRoundSummary">
+            <div style="font-size: 28px;" id="writerSummaryIcon">🎉</div>
+            <div style="font-size: 17px; font-weight: 700; color: #f8fafc;" id="writerSummaryTitle">Hoàn thành Vòng 1!</div>
+            <div style="font-size: 13px; color: var(--text-muted);" id="writerSummarySub"></div>
+            <div class="round-stat-row">
+              <div class="round-stat-card"><div class="num" id="wRsTotal">0</div><div class="lbl">Tổng thẻ vòng</div></div>
+              <div class="round-stat-card known"><div class="num" id="wRsKnown">0</div><div class="lbl">✅ Đã thuộc</div></div>
+              <div class="round-stat-card missed"><div class="num" id="wRsMissed">0</div><div class="lbl">🔁 Chưa nhớ</div></div>
+            </div>
+            <div class="missed-tag-list" id="writerMissedTags"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;" id="writerSummaryActions"></div>
+          </div>
+
           <!-- Điều hướng thẻ -->
-          <div class="nav-controls">
+          <div class="nav-controls" id="writerNavControls">
             <button class="btn-secondary" onclick="prevCard()">⏮ Trước</button>
             <button class="btn-secondary btn-warn" onclick="markHardAndNext()" title="Đánh dấu chưa nhớ để lát nữa xuất hiện lại">🔁 Chưa nhớ (Ôn lại)</button>
             <button class="btn-secondary btn-success" onclick="markMasteredAndNext()" title="Đánh dấu đã thuộc từ này">✅ Đã thuộc</button>
@@ -842,7 +948,7 @@
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; flex-wrap: wrap; gap: 10px;">
         <span style="font-size: 12px; color: var(--text-muted);" id="storageStatus">
-          ✅ Tự động lưu trong trình duyệt Chrome (Mở lại trang vẫn giữ nguyên từ đã thêm)
+          ✅ Tự động lưu từ vựng, vị trí thẻ đang học & vòng ôn tập trong trình duyệt (Mở lại học tiếp ngay)
         </span>
         <button class="btn-primary" style="padding: 8px 20px; font-size: 13px;" onclick="parseAndApplyVocab(true)">
           📥 Cập nhật kho từ từ ô văn bản
@@ -939,16 +1045,21 @@
 - 你的房间布置得好极了。 - Căn phòng của bạn bài trí đẹp tuyệt vời.`;
 
     const STORAGE_KEY = 'chp_chinese_flashcard_vocab_v1';
+    const PROGRESS_KEY = 'chp_chinese_flashcard_progress_v1';
 
     // State
     let vocabList = [];
     let currentIndex = 0;
     let isAnswerShown = false;
     let isPinyinHintShown = false;
-    let randomDeck = [];
-    let historyStack = [];
-    let masteredSet = new Set();
-    let hardQueue = [];
+    let masteredSet = new Set(); // Set<hanzi>
+    let roundNumber = 1;
+    let roundActive = false;     // true khi đang học vòng tách riêng từ chưa nhớ
+    let roundOrder = [];         // Array<hanzi> cho vòng hiện tại
+    let roundPos = 0;            // Vị trí (0-based) trong roundOrder
+    let roundKnown = [];         // Array<hanzi> đã thuộc trong vòng này
+    let roundMissed = [];        // Array<hanzi> chưa nhớ trong vòng này
+    let roundCompleted = false;
     let hanziWriters = [];
 
     // Canvas State
@@ -957,13 +1068,84 @@
     let strokes = [];
     let currentStroke = [];
 
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function saveProgress() {
+      try {
+        const payload = {
+          roundNumber,
+          roundActive,
+          roundOrder,
+          roundPos,
+          currentHanzi: roundOrder[roundPos] || (vocabList[currentIndex] ? vocabList[currentIndex].hanzi : ''),
+          roundKnown,
+          roundMissed,
+          roundCompleted,
+          masteredHanzi: [...masteredSet],
+          promptMode: document.getElementById('promptMode')?.value || 'zh_and_vi',
+          randomMode: Boolean(document.getElementById('randomToggle')?.checked),
+          autoSpeak: Boolean(document.getElementById('autoSpeakToggle')?.checked),
+          traceMode: Boolean(document.getElementById('traceToggle')?.checked),
+          penSize: document.getElementById('penSize')?.value || '10'
+        };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildFreshRoundOrder(hanziList) {
+      const isRandom = document.getElementById('randomToggle')?.checked;
+      return isRandom ? shuffleArray(hanziList) : [...hanziList];
+    }
+
+    function findVocabIndexByHanzi(hz) {
+      return vocabList.findIndex(v => v.hanzi === hz);
+    }
+
     function init() {
       setupCanvas();
+
+      const savedProgress = loadProgress();
+      if (savedProgress) {
+        if (savedProgress.promptMode) document.getElementById('promptMode').value = savedProgress.promptMode;
+        if (typeof savedProgress.randomMode === 'boolean') document.getElementById('randomToggle').checked = savedProgress.randomMode;
+        if (typeof savedProgress.autoSpeak === 'boolean') document.getElementById('autoSpeakToggle').checked = savedProgress.autoSpeak;
+        if (typeof savedProgress.traceMode === 'boolean') document.getElementById('traceToggle').checked = savedProgress.traceMode;
+        if (savedProgress.penSize) document.getElementById('penSize').value = savedProgress.penSize;
+      }
+      updateModeBadge(false);
+
+      document.getElementById('autoSpeakToggle').addEventListener('change', saveProgress);
+      document.getElementById('penSize').addEventListener('change', saveProgress);
+      document.getElementById('traceToggle').addEventListener('change', saveProgress);
 
       // Load saved vocab from localStorage or use default
       const savedText = localStorage.getItem(STORAGE_KEY);
       document.getElementById('rawVocabInput').value = savedText && savedText.trim() ? savedText : DEFAULT_VOCAB_TEXT;
-      parseAndApplyVocab(false);
+      parseAndApplyVocab(false, true);
+
+      window.addEventListener('pagehide', saveProgress);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveProgress();
+      });
 
       // Keyboard shortcuts
       window.addEventListener('keydown', (e) => {
@@ -1081,7 +1263,7 @@
       return items;
     }
 
-    function parseAndApplyVocab(notify = false) {
+    function parseAndApplyVocab(notify = false, restoreProgress = false) {
       const raw = document.getElementById('rawVocabInput').value;
       const parsed = parseVocabText(raw);
 
@@ -1094,67 +1276,267 @@
       vocabList = parsed;
       document.getElementById('totalVocabCount').textContent = vocabList.length;
 
-      rebuildRandomDeck();
-      currentIndex = getNextIndex(true);
-      loadCard(currentIndex);
+      const allHanzi = vocabList.map(v => v.hanzi);
+      const validSet = new Set(allHanzi);
+
+      if (restoreProgress) {
+        const saved = loadProgress();
+        if (saved && Array.isArray(saved.roundOrder) && saved.roundOrder.length > 0) {
+          masteredSet = new Set((Array.isArray(saved.masteredHanzi) ? saved.masteredHanzi : []).filter(hz => validSet.has(hz)));
+          roundNumber = Math.max(1, Number(saved.roundNumber) || 1);
+          roundActive = Boolean(saved.roundActive);
+          roundKnown = (Array.isArray(saved.roundKnown) ? saved.roundKnown : []).filter(hz => validSet.has(hz));
+          roundMissed = (Array.isArray(saved.roundMissed) ? saved.roundMissed : []).filter(hz => validSet.has(hz));
+          roundCompleted = Boolean(saved.roundCompleted);
+
+          const keptOrder = saved.roundOrder.filter(hz => validSet.has(hz));
+          if (!roundActive) {
+            const keptSet = new Set(keptOrder);
+            const added = allHanzi.filter(hz => !keptSet.has(hz));
+            roundOrder = added.length ? [...keptOrder, ...buildFreshRoundOrder(added)] : keptOrder;
+          } else {
+            roundOrder = keptOrder;
+          }
+
+          if (roundOrder.length === 0) {
+            roundActive = false;
+            roundNumber = 1;
+            roundKnown = [];
+            roundMissed = [];
+            roundCompleted = false;
+            roundOrder = buildFreshRoundOrder(allHanzi);
+            roundPos = 0;
+          } else {
+            const foundPos = saved.currentHanzi ? roundOrder.indexOf(saved.currentHanzi) : -1;
+            roundPos = foundPos >= 0 ? foundPos : Math.max(0, Math.min(Number(saved.roundPos) || 0, roundOrder.length - 1));
+          }
+
+          if (roundCompleted) {
+            const idx = Math.max(0, findVocabIndexByHanzi(roundOrder[roundPos]));
+            loadCard(idx, true);
+            showWriterRoundSummary();
+            showToast(`🎉 Tiếp tục tại kết quả Vòng ${roundNumber}`);
+          } else {
+            loadCardByRoundPos(roundPos, true);
+            if (roundPos > 0 || roundActive) {
+              showToast(`▶ Tiếp tục Vòng ${roundNumber} — Thẻ ${roundPos + 1}/${roundOrder.length} (${roundOrder[roundPos]})`);
+            }
+          }
+          if (notify) {
+            showToast(`✅ Đã cập nhật kho từ vựng (${vocabList.length} từ)!`);
+          }
+          return;
+        }
+      }
+
+      roundActive = false;
+      roundNumber = 1;
+      roundKnown = [];
+      roundMissed = [];
+      roundCompleted = false;
+      roundOrder = buildFreshRoundOrder(allHanzi);
+      roundPos = 0;
+      loadCardByRoundPos(0, restoreProgress);
 
       if (notify) {
         showToast(`✅ Đã cập nhật kho từ vựng (${vocabList.length} từ)!`);
       }
     }
 
-    function rebuildRandomDeck() {
-      randomDeck = [];
-      for (let i = 0; i < vocabList.length; i++) {
-        if (!masteredSet.has(i)) {
-          randomDeck.push(i);
-        }
-      }
-      if (randomDeck.length === 0) {
-        // Nếu đã thuộc hết thì nạp lại toàn bộ
-        for (let i = 0; i < vocabList.length; i++) randomDeck.push(i);
-      }
-      // Xáo trộn Fisher-Yates
-      for (let i = randomDeck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [randomDeck[i], randomDeck[j]] = [randomDeck[j], randomDeck[i]];
+    function loadCardByRoundPos(pos, skipAutoSpeak = false) {
+      if (vocabList.length === 0 || roundOrder.length === 0) return;
+      roundPos = Math.max(0, Math.min(pos, roundOrder.length - 1));
+      roundCompleted = false;
+
+      document.getElementById('promptBox').style.display = 'flex';
+      document.getElementById('btnReveal').style.display = 'block';
+      document.getElementById('writerNavControls').style.display = 'flex';
+      document.getElementById('writerRoundSummary').classList.remove('visible');
+
+      const hz = roundOrder[roundPos];
+      let vocabIdx = findVocabIndexByHanzi(hz);
+      if (vocabIdx < 0) vocabIdx = 0;
+      loadCard(vocabIdx, skipAutoSpeak);
+      renderWriterRoundBanner();
+      saveProgress();
+    }
+
+    function renderWriterRoundBanner() {
+      const banner = document.getElementById('writerRoundBanner');
+      const textEl = document.getElementById('writerRoundBannerText');
+      const actionsEl = document.getElementById('writerRoundBannerActions');
+      if (!banner || !textEl || !actionsEl) return;
+
+      actionsEl.innerHTML = '';
+      if (roundActive) {
+        banner.className = 'round-banner show';
+        textEl.textContent = `🔁 Vòng ${roundNumber} (Ôn từ chưa nhớ) • Còn chưa nhớ vòng này: ${roundMissed.length}`;
+        const exitBtn = document.createElement('button');
+        exitBtn.type = 'button';
+        exitBtn.className = 'btn-secondary';
+        exitBtn.style.padding = '5px 12px';
+        exitBtn.style.fontSize = '12px';
+        exitBtn.textContent = '📚 Về toàn bộ từ';
+        exitBtn.onclick = exitWriterReviewRound;
+        actionsEl.appendChild(exitBtn);
+      } else if (roundMissed.length > 0) {
+        banner.className = 'round-banner show';
+        textEl.textContent = `📋 Vòng ${roundNumber} • Đã đánh dấu chưa nhớ: ${roundMissed.length} từ`;
+        const reviewBtn = document.createElement('button');
+        reviewBtn.type = 'button';
+        reviewBtn.className = 'btn-primary';
+        reviewBtn.style.padding = '6px 14px';
+        reviewBtn.style.fontSize = '12px';
+        reviewBtn.textContent = `🔁 Ôn ngay ${roundMissed.length} từ chưa nhớ`;
+        reviewBtn.onclick = startWriterNextReviewRound;
+        actionsEl.appendChild(reviewBtn);
+      } else {
+        banner.className = 'round-banner';
       }
     }
 
-    function getNextIndex(isInitial = false) {
-      if (vocabList.length === 0) return 0;
-      const isRandom = document.getElementById('randomToggle').checked;
+    function showWriterRoundSummary() {
+      roundCompleted = true;
+      document.getElementById('promptBox').style.display = 'none';
+      document.getElementById('btnReveal').style.display = 'none';
+      document.getElementById('answerBox').classList.remove('visible');
+      document.getElementById('strokeOrderBox').classList.remove('visible');
+      document.getElementById('writerNavControls').style.display = 'none';
 
-      if (!isRandom) {
-        if (isInitial) return 0;
-        return (currentIndex + 1) % vocabList.length;
+      const summary = document.getElementById('writerRoundSummary');
+      summary.classList.add('visible');
+
+      const total = roundOrder.length;
+      const knownCnt = roundKnown.length;
+      const missedCnt = roundMissed.length;
+
+      document.getElementById('wRsTotal').textContent = String(total);
+      document.getElementById('wRsKnown').textContent = String(knownCnt);
+      document.getElementById('wRsMissed').textContent = String(missedCnt);
+      document.getElementById('cardCounter').textContent = `Vòng ${roundNumber} • Hoàn thành ${total}/${total} • Đã thuộc: ${masteredSet.size}`;
+
+      const iconEl = document.getElementById('writerSummaryIcon');
+      const titleEl = document.getElementById('writerSummaryTitle');
+      const subEl = document.getElementById('writerSummarySub');
+
+      if (missedCnt === 0) {
+        iconEl.textContent = '🏆';
+        titleEl.textContent = `Hoàn thành xuất sắc Vòng ${roundNumber}!`;
+        subEl.textContent = roundActive
+          ? 'Bạn đã viết lại thành công toàn bộ từ chưa nhớ trong vòng này.'
+          : 'Không có từ nào bị đánh dấu chưa nhớ trong vòng này.';
+      } else {
+        iconEl.textContent = '🎯';
+        titleEl.textContent = `Hoàn thành Vòng ${roundNumber}!`;
+        subEl.textContent = `Có ${missedCnt} từ chưa nhớ cần tách riêng để luyện lại ở Vòng ${roundNumber + 1}.`;
       }
 
-      // Ưu tiên từ trong hardQueue với xác suất 40% nếu không trùng ngay thẻ vừa học
-      if (hardQueue.length > 0 && Math.random() < 0.45) {
-        const candidate = hardQueue.shift();
-        if (candidate !== currentIndex || vocabList.length === 1) {
-          return candidate;
-        } else {
-          hardQueue.push(candidate);
+      const tagsEl = document.getElementById('writerMissedTags');
+      tagsEl.innerHTML = '';
+      if (missedCnt > 0) {
+        roundMissed.slice(0, 18).forEach(hz => {
+          const tag = document.createElement('span');
+          tag.className = 'missed-tag';
+          tag.textContent = hz;
+          tagsEl.appendChild(tag);
+        });
+        if (missedCnt > 18) {
+          const more = document.createElement('span');
+          more.className = 'missed-tag';
+          more.textContent = `+${missedCnt - 18} từ khác`;
+          tagsEl.appendChild(more);
         }
       }
 
-      if (randomDeck.length === 0) {
-        rebuildRandomDeck();
+      const actionsEl = document.getElementById('writerSummaryActions');
+      actionsEl.innerHTML = '';
+
+      if (missedCnt > 0) {
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn-reveal';
+        nextBtn.textContent = `🔁 Học Vòng ${roundNumber + 1} (${missedCnt} từ chưa nhớ)`;
+        nextBtn.onclick = startWriterNextReviewRound;
+        actionsEl.appendChild(nextBtn);
+      } else if (roundActive) {
+        const doneBtn = document.createElement('button');
+        doneBtn.type = 'button';
+        doneBtn.className = 'btn-reveal';
+        doneBtn.textContent = '📚 Tuyệt vời! Học lại toàn bộ từ';
+        doneBtn.onclick = exitWriterReviewRound;
+        actionsEl.appendChild(doneBtn);
       }
 
-      let nextIdx = randomDeck.pop();
-      if (nextIdx === currentIndex && vocabList.length > 1) {
-        if (randomDeck.length === 0) rebuildRandomDeck();
-        const altIdx = randomDeck.pop();
-        randomDeck.unshift(nextIdx);
-        nextIdx = altIdx;
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'btn-secondary';
+      retryBtn.style.justifyContent = 'center';
+      retryBtn.textContent = '🔄 Học lại vòng này từ thẻ 1';
+      retryBtn.onclick = restartWriterCurrentRound;
+      actionsEl.appendChild(retryBtn);
+
+      if (roundActive && missedCnt > 0) {
+        const exitBtn = document.createElement('button');
+        exitBtn.type = 'button';
+        exitBtn.className = 'btn-secondary';
+        exitBtn.style.justifyContent = 'center';
+        exitBtn.textContent = '📚 Học lại toàn bộ từ';
+        exitBtn.onclick = exitWriterReviewRound;
+        actionsEl.appendChild(exitBtn);
       }
-      return nextIdx;
+
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'btn-secondary';
+      backBtn.style.justifyContent = 'center';
+      backBtn.textContent = '← Quay lại thẻ cuối';
+      backBtn.onclick = () => loadCardByRoundPos(roundOrder.length - 1, true);
+      actionsEl.appendChild(backBtn);
+
+      renderWriterRoundBanner();
+      saveProgress();
     }
 
-    function loadCard(index) {
+    function startWriterNextReviewRound() {
+      const validSet = new Set(vocabList.map(v => v.hanzi));
+      const missed = roundMissed.filter(hz => validSet.has(hz));
+      if (missed.length === 0) {
+        showToast('Không có từ chưa nhớ để ôn!');
+        return;
+      }
+      roundNumber += 1;
+      roundActive = true;
+      roundOrder = buildFreshRoundOrder(missed);
+      roundKnown = [];
+      roundMissed = [];
+      roundCompleted = false;
+      loadCardByRoundPos(0);
+      showToast(`🔁 Vòng ${roundNumber}: Ôn ${roundOrder.length} từ chưa nhớ`);
+    }
+
+    function restartWriterCurrentRound() {
+      roundKnown = [];
+      roundMissed = [];
+      roundCompleted = false;
+      if (document.getElementById('randomToggle').checked) {
+        roundOrder = shuffleArray(roundOrder);
+      }
+      loadCardByRoundPos(0);
+      showToast(`🔄 Bắt đầu lại Vòng ${roundNumber} từ thẻ 1`);
+    }
+
+    function exitWriterReviewRound() {
+      roundActive = false;
+      roundNumber = 1;
+      roundKnown = [];
+      roundMissed = [];
+      roundCompleted = false;
+      roundOrder = buildFreshRoundOrder(vocabList.map(v => v.hanzi));
+      loadCardByRoundPos(0);
+      showToast('📚 Đã quay lại toàn bộ danh sách từ');
+    }
+
+    function loadCard(index, skipAutoSpeak = false) {
       if (vocabList.length === 0) return;
       currentIndex = index;
       const item = vocabList[currentIndex];
@@ -1168,8 +1550,10 @@
       document.getElementById('btnReveal').textContent = '👁 Hiện Chữ Hán & Ví Dụ (Space)';
 
       // Cập nhật bộ đếm
+      const totalInRound = roundOrder.length || vocabList.length;
+      const displayPos = roundOrder.length ? (roundPos + 1) : (currentIndex + 1);
       document.getElementById('cardCounter').textContent =
-        `Thẻ ${currentIndex + 1} / ${vocabList.length} • Đã thuộc: ${masteredSet.size}`;
+        `Vòng ${roundNumber} • Thẻ ${displayPos} / ${totalInRound} • Đã thuộc: ${masteredSet.size}`;
 
       // Hiển thị mặt trước theo chế độ
       renderPromptFace();
@@ -1231,7 +1615,7 @@
       updateCanvasOverlay();
 
       // Tự động đọc âm nếu bật
-      if (document.getElementById('autoSpeakToggle').checked) {
+      if (!skipAutoSpeak && document.getElementById('autoSpeakToggle').checked) {
         const mode = document.getElementById('promptMode').value;
         if (mode === 'vi_to_zh') {
           speakCurrentVietnamese();
@@ -1265,6 +1649,7 @@
 
     function onModeChange() {
       renderPromptFace();
+      saveProgress();
       if (document.getElementById('autoSpeakToggle').checked) {
         const mode = document.getElementById('promptMode').value;
         if (mode === 'vi_to_zh') {
@@ -1275,7 +1660,7 @@
       }
     }
 
-    function updateModeBadge() {
+    function updateModeBadge(fromUser = true) {
       const badge = document.getElementById('modeBadge');
       const isRandom = document.getElementById('randomToggle').checked;
       if (isRandom) {
@@ -1284,6 +1669,18 @@
       } else {
         badge.className = 'badge';
         badge.textContent = '📋 Tuần tự';
+      }
+      if (fromUser && roundOrder.length > 0 && !roundCompleted) {
+        const head = roundOrder.slice(0, roundPos + 1);
+        const tail = roundOrder.slice(roundPos + 1);
+        if (isRandom) {
+          roundOrder = [...head, ...shuffleArray(tail)];
+        } else {
+          const idxByHanzi = new Map(vocabList.map((v, i) => [v.hanzi, i]));
+          tail.sort((a, b) => (idxByHanzi.get(a) ?? 0) - (idxByHanzi.get(b) ?? 0));
+          roundOrder = [...head, ...tail];
+        }
+        saveProgress();
       }
     }
 
@@ -1346,34 +1743,52 @@
     }
 
     function nextCard() {
-      if (vocabList.length === 0) return;
-      historyStack.push(currentIndex);
-      const nextIdx = getNextIndex(false);
-      loadCard(nextIdx);
+      if (vocabList.length === 0 || roundOrder.length === 0 || roundCompleted) return;
+      if (roundPos >= roundOrder.length - 1) {
+        showWriterRoundSummary();
+        return;
+      }
+      loadCardByRoundPos(roundPos + 1);
     }
 
     function prevCard() {
-      if (historyStack.length > 0) {
-        const prevIdx = historyStack.pop();
-        loadCard(prevIdx);
-      } else if (vocabList.length > 0) {
-        const prevIdx = (currentIndex - 1 + vocabList.length) % vocabList.length;
-        loadCard(prevIdx);
+      if (vocabList.length === 0 || roundOrder.length === 0) return;
+      if (roundCompleted) {
+        loadCardByRoundPos(roundOrder.length - 1);
+        return;
+      }
+      if (roundPos > 0) {
+        loadCardByRoundPos(roundPos - 1);
+      } else {
+        showToast('Đang ở thẻ đầu tiên của vòng!');
       }
     }
 
     function markHardAndNext() {
-      if (!hardQueue.includes(currentIndex)) {
-        hardQueue.push(currentIndex);
+      if (vocabList.length === 0 || roundCompleted) return;
+      const hz = vocabList[currentIndex].hanzi;
+      masteredSet.delete(hz);
+      roundKnown = roundKnown.filter(item => item !== hz);
+      if (!roundMissed.includes(hz)) {
+        roundMissed.push(hz);
       }
-      masteredSet.delete(currentIndex);
-      showToast('🔁 Đã đưa từ này vào danh sách ưu tiên ôn lại!');
+      saveProgress();
+      renderWriterRoundBanner();
+      showToast(`🔁 Đã đánh dấu "${hz}" chưa nhớ để ôn vòng sau!`);
       nextCard();
     }
 
     function markMasteredAndNext() {
-      masteredSet.add(currentIndex);
-      showToast(`✅ Đã thuộc từ "${vocabList[currentIndex].hanzi}"!`);
+      if (vocabList.length === 0 || roundCompleted) return;
+      const hz = vocabList[currentIndex].hanzi;
+      masteredSet.add(hz);
+      roundMissed = roundMissed.filter(item => item !== hz);
+      if (!roundKnown.includes(hz)) {
+        roundKnown.push(hz);
+      }
+      saveProgress();
+      renderWriterRoundBanner();
+      showToast(`✅ Đã thuộc từ "${hz}"!`);
       nextCard();
     }
 
@@ -1628,11 +2043,18 @@
       document.getElementById('newMeaning').value = '';
       document.getElementById('newExample').value = '';
 
-      parseAndApplyVocab(false);
-      // Chuyển ngay tới từ vừa thêm để luyện thử
-      currentIndex = vocabList.length - 1;
-      loadCard(currentIndex);
-      showToast(`🎉 Đã thêm từ "${hanzi}" vào kho từ vựng!`);
+      const raw = rawArea.value;
+      const parsed = parseVocabText(raw);
+      if (parsed.length > 0) {
+        localStorage.setItem(STORAGE_KEY, raw);
+        vocabList = parsed;
+        document.getElementById('totalVocabCount').textContent = vocabList.length;
+        if (!roundOrder.includes(hanzi)) {
+          roundOrder.push(hanzi);
+        }
+        loadCardByRoundPos(roundOrder.indexOf(hanzi));
+        showToast(`🎉 Đã thêm từ "${hanzi}" vào kho từ vựng!`);
+      }
     }
 
     function handleFileUpload(event) {
@@ -1641,7 +2063,7 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         document.getElementById('rawVocabInput').value = e.target.result;
-        parseAndApplyVocab(false);
+        parseAndApplyVocab(false, false);
         showToast(`📂 Đã nạp ${vocabList.length} từ từ file: ${file.name}`);
       };
       reader.readAsText(file);
@@ -1664,9 +2086,14 @@
     function resetToDefaultSample() {
       if (!confirm('Bạn có muốn khôi phục lại bộ 20 từ vựng mẫu ban đầu không?')) return;
       document.getElementById('rawVocabInput').value = DEFAULT_VOCAB_TEXT;
+      localStorage.removeItem(PROGRESS_KEY);
       masteredSet.clear();
-      hardQueue = [];
-      parseAndApplyVocab(true);
+      roundNumber = 1;
+      roundActive = false;
+      roundKnown = [];
+      roundMissed = [];
+      roundCompleted = false;
+      parseAndApplyVocab(true, false);
     }
 
     function showToast(msg) {

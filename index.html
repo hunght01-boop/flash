@@ -850,6 +850,132 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Round Banner & Summary */
+    .round-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .round-banner.show {
+      display: flex;
+    }
+
+    .round-banner.in-review {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+    }
+
+    .round-banner-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .round-banner-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .round-summary {
+      min-height: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .round-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .round-stat-box {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .round-stat-box .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .round-stat-box .stat-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .round-stat-box.known-stat .stat-num {
+      color: var(--good);
+    }
+
+    .round-stat-box.missed-stat .stat-num {
+      color: var(--warn);
+    }
+
+    .missed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .missed-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+
+    .round-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .round-cta {
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 10px 16px;
+    }
   </style>
 </head>
 <body>
@@ -882,6 +1008,12 @@
       <span id="counterText">0 / 0</span>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       <span id="masteredText">Đã thuộc 0</span>
+    </div>
+
+    <!-- Round Banner -->
+    <div class="round-banner" id="roundBanner">
+      <span id="roundBannerText"></span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="roundBannerActions"></div>
     </div>
 
     <!-- Controls -->
@@ -975,6 +1107,19 @@
         <div style="font-weight:700;color:var(--text)">Không tìm thấy thẻ phù hợp</div>
         <div style="font-size:13px">Hãy thử đổi bộ lọc nhóm hoặc xóa từ khóa tìm kiếm.</div>
       </div>
+
+      <div class="round-summary" id="roundSummary">
+        <div style="font-size:32px" id="roundSummaryIcon">🎉</div>
+        <div style="font-size:18px;font-weight:800;color:var(--text)" id="roundSummaryTitle">Hoàn thành Vòng 1!</div>
+        <div style="font-size:13px;color:var(--text-muted)" id="roundSummarySub"></div>
+        <div class="round-stats-grid">
+          <div class="round-stat-box"><div class="stat-num" id="rsTotal">0</div><div class="stat-lbl">Tổng thẻ vòng</div></div>
+          <div class="round-stat-box known-stat"><div class="stat-num" id="rsKnown">0</div><div class="stat-lbl">✓ Đã thuộc</div></div>
+          <div class="round-stat-box missed-stat"><div class="stat-num" id="rsMissed">0</div><div class="stat-lbl">↻ Chưa nhớ</div></div>
+        </div>
+        <div class="missed-chips" id="roundMissedChips"></div>
+        <div class="round-actions" id="roundSummaryActions"></div>
+      </div>
     </main>
 
     <!-- Action Bar -->
@@ -1022,6 +1167,7 @@
       <button class="menu-btn" id="importMdBtn"><span>📄 Nạp file .md hoặc .csv từ máy</span><span>→</span></button>
       <button class="menu-btn" id="exportMdBtn"><span>💾 Xuất bộ từ hiện tại ra file .md</span><span>→</span></button>
       <button class="menu-btn" id="restoreDeckBtn"><span>♻️ Khôi phục bộ từ gốc tích hợp</span><span>→</span></button>
+      <button class="menu-btn" id="restartFromFirstBtn"><span>↺ Học lại từ thẻ đầu tiên (giữ tiến độ)</span><span>→</span></button>
       <button class="menu-btn danger" id="resetProgressBtn"><span>🗑️ Xóa tiến độ Đã thuộc / Chưa nhớ</span><span>→</span></button>
       <div style="font-size:12px;color:var(--text-muted);line-height:1.45">
         <strong>Phím tắt máy tính:</strong> <code>Space</code> lật thẻ • <code>← / →</code> chuyển thẻ • <code>1</code> giọng Nữ • <code>2</code> giọng Nam • <code>P</code> hiện/ẩn Pinyin & Hán Việt • <code>K</code> Đã thuộc • <code>U</code> Chưa nhớ.
@@ -1177,7 +1323,16 @@
       lastSyncAt: null,
       lastSyncKind: '',
       statusMap: {}, // hanzi -> 'known' | 'review'
-      customDeck: null
+      customDeck: null,
+      currentIndex: 0,
+      currentHanzi: '',
+      randomSeedOrder: [],
+      roundNumber: 1,
+      roundActive: false,
+      roundDeckHanzi: [],
+      roundKnown: [],
+      roundMissed: [],
+      roundCompleted: false
     };
 
     function loadState() {
@@ -1191,6 +1346,15 @@
     }
 
     let state = loadState();
+    state.randomSeedOrder = Array.isArray(state.randomSeedOrder) ? state.randomSeedOrder : [];
+    state.roundDeckHanzi = Array.isArray(state.roundDeckHanzi) ? state.roundDeckHanzi : [];
+    state.roundKnown = Array.isArray(state.roundKnown) ? state.roundKnown : [];
+    state.roundMissed = Array.isArray(state.roundMissed) ? state.roundMissed : [];
+    state.roundNumber = Math.max(1, Number(state.roundNumber) || 1);
+    state.currentIndex = Math.max(0, Number(state.currentIndex) || 0);
+    state.roundActive = Boolean(state.roundActive);
+    state.roundCompleted = Boolean(state.roundCompleted);
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1201,9 +1365,27 @@
 
     let allCards = [];
     let activeDeck = [];
-    let currentIndex = 0;
+    let currentIndex = state.currentIndex;
     let isFlipped = false;
-    let randomSeedOrder = [];
+    let randomSeedOrder = [...state.randomSeedOrder];
+
+    function persistPosition() {
+      state.currentIndex = currentIndex;
+      state.currentHanzi = activeDeck[currentIndex] ? activeDeck[currentIndex].hanzi : '';
+      state.randomSeedOrder = randomSeedOrder;
+      saveState();
+    }
+
+    function resetRoundTracking(exitReview = false) {
+      if (exitReview) {
+        state.roundActive = false;
+        state.roundDeckHanzi = [];
+        state.roundNumber = 1;
+      }
+      state.roundKnown = [];
+      state.roundMissed = [];
+      state.roundCompleted = false;
+    }
 
     function fillMissingPinyin(hanzi) {
       try {
@@ -1230,7 +1412,22 @@
       return '';
     }
 
-    function initCardsFromSource(sourceCards) {
+    function syncRandomSeedOrder() {
+      const validSet = new Set(allCards.map(c => c.hanzi));
+      const kept = randomSeedOrder.filter(hz => validSet.has(hz));
+      const keptSet = new Set(kept);
+      const missing = allCards.map(c => c.hanzi).filter(hz => !keptSet.has(hz));
+      if (!kept.length && missing.length) {
+        randomSeedOrder = fisherYatesShuffle(missing);
+      } else if (missing.length) {
+        randomSeedOrder = [...kept, ...fisherYatesShuffle(missing)];
+      } else {
+        randomSeedOrder = kept;
+      }
+      state.randomSeedOrder = randomSeedOrder;
+    }
+
+    function initCardsFromSource(sourceCards, preservePosition = false) {
       const idByHanzi = new Map(INITIAL_VOCAB.map(c => [c.hanzi, c.audioId]));
       const hvByHanzi = new Map(INITIAL_VOCAB.map(c => [c.hanzi, c.hanviet || '']));
       allCards = sourceCards.map((c, idx) => {
@@ -1246,8 +1443,12 @@
         };
       });
       allCards.forEach(c => { c._ph = computePhoneticMeta(c); });
+      syncRandomSeedOrder();
+      if (!preservePosition) {
+        resetRoundTracking(true);
+      }
       populateGroupSelect();
-      applyFiltersAndSort(true);
+      applyFiltersAndSort(!preservePosition);
     }
 
     // =========================================================================
@@ -1391,10 +1592,17 @@
       optAll.textContent = `Tất cả bài (${allCards.length} từ)`;
       sel.appendChild(optAll);
 
+      const unlearnedCount = allCards.filter(c => state.statusMap[c.hanzi] !== 'known').length;
       const optUnlearned = document.createElement('option');
       optUnlearned.value = 'UNLEARNED';
-      optUnlearned.textContent = 'Chỉ từ chưa thuộc';
+      optUnlearned.textContent = `Chỉ từ chưa thuộc (${unlearnedCount})`;
       sel.appendChild(optUnlearned);
+
+      const reviewCount = allCards.filter(c => state.statusMap[c.hanzi] === 'review').length;
+      const optReview = document.createElement('option');
+      optReview.value = 'REVIEW';
+      optReview.textContent = `↻ Chỉ từ chưa nhớ (${reviewCount})`;
+      sel.appendChild(optReview);
 
       for (const g of groups) {
         const cnt = allCards.filter(c => c.group === g).length;
@@ -1408,6 +1616,20 @@
       state.group = sel.value;
     }
 
+    function updateGroupSelectLabels() {
+      const sel = document.getElementById('groupSelect');
+      if (!sel) return;
+      const unlearnedCount = allCards.filter(c => state.statusMap[c.hanzi] !== 'known').length;
+      const reviewCount = allCards.filter(c => state.statusMap[c.hanzi] === 'review').length;
+      for (const opt of sel.options) {
+        if (opt.value === 'UNLEARNED') {
+          opt.textContent = `Chỉ từ chưa thuộc (${unlearnedCount})`;
+        } else if (opt.value === 'REVIEW') {
+          opt.textContent = `↻ Chỉ từ chưa nhớ (${reviewCount})`;
+        }
+      }
+    }
+
     function fisherYatesShuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1419,50 +1641,243 @@
 
     function applyFiltersAndSort(resetIdx = true) {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      let list = allCards.filter(c => {
-        if (state.group === 'UNLEARNED') {
-          if (state.statusMap[c.hanzi] === 'known') return false;
-        } else if (state.group !== 'ALL' && c.group !== state.group) {
-          return false;
-        }
+      let list = [];
 
-        if (q) {
-          const plainPy = stripTone(c.pinyin);
-          const match =
-            c.hanzi.toLowerCase().includes(q) ||
-            c.pinyin.toLowerCase().includes(q) ||
-            plainPy.includes(q) ||
-            (c.hanviet || '').toLowerCase().includes(q) ||
-            c.meaning.toLowerCase().includes(q);
-          if (!match) return false;
+      if (state.roundActive && state.roundDeckHanzi.length > 0) {
+        const cardByHanzi = new Map(allCards.map(c => [c.hanzi, c]));
+        list = state.roundDeckHanzi.map(hz => cardByHanzi.get(hz)).filter(Boolean);
+        if (!list.length) {
+          state.roundActive = false;
+          state.roundDeckHanzi = [];
+          state.roundNumber = 1;
+        } else if (q) {
+          list = list.filter(c => {
+            const plainPy = stripTone(c.pinyin);
+            return (
+              c.hanzi.toLowerCase().includes(q) ||
+              c.pinyin.toLowerCase().includes(q) ||
+              plainPy.includes(q) ||
+              (c.hanviet || '').toLowerCase().includes(q) ||
+              c.meaning.toLowerCase().includes(q)
+            );
+          });
         }
-        return true;
-      });
+      }
 
-      if (state.sort === 'phonetic') {
-        list.sort(comparePhonetic);
-      } else if (state.sort === 'random') {
-        if (randomSeedOrder.length !== allCards.length) {
-          randomSeedOrder = fisherYatesShuffle(allCards.map(c => c.hanzi));
-        }
-        const rank = new Map(randomSeedOrder.map((hz, i) => [hz, i]));
-        list.sort((a, b) => (rank.get(a.hanzi) ?? 0) - (rank.get(b.hanzi) ?? 0));
-      } else if (state.sort === 'unlearned') {
-        list.sort((a, b) => {
-          const sa = state.statusMap[a.hanzi] === 'known' ? 1 : 0;
-          const sb = state.statusMap[b.hanzi] === 'known' ? 1 : 0;
-          return sa - sb || a.id - b.id;
+      if (!state.roundActive) {
+        list = allCards.filter(c => {
+          if (state.group === 'UNLEARNED') {
+            if (state.statusMap[c.hanzi] === 'known') return false;
+          } else if (state.group === 'REVIEW') {
+            if (state.statusMap[c.hanzi] !== 'review') return false;
+          } else if (state.group !== 'ALL' && c.group !== state.group) {
+            return false;
+          }
+
+          if (q) {
+            const plainPy = stripTone(c.pinyin);
+            const match =
+              c.hanzi.toLowerCase().includes(q) ||
+              c.pinyin.toLowerCase().includes(q) ||
+              plainPy.includes(q) ||
+              (c.hanviet || '').toLowerCase().includes(q) ||
+              c.meaning.toLowerCase().includes(q);
+            if (!match) return false;
+          }
+          return true;
         });
-      } else {
-        list.sort((a, b) => a.id - b.id);
+
+        if (state.sort === 'phonetic') {
+          list.sort(comparePhonetic);
+        } else if (state.sort === 'random') {
+          syncRandomSeedOrder();
+          const rank = new Map(randomSeedOrder.map((hz, i) => [hz, i]));
+          list.sort((a, b) => (rank.get(a.hanzi) ?? 0) - (rank.get(b.hanzi) ?? 0));
+        } else if (state.sort === 'unlearned') {
+          list.sort((a, b) => {
+            const sa = state.statusMap[a.hanzi] === 'known' ? 1 : 0;
+            const sb = state.statusMap[b.hanzi] === 'known' ? 1 : 0;
+            return sa - sb || a.id - b.id;
+          });
+        } else {
+          list.sort((a, b) => a.id - b.id);
+        }
       }
 
       activeDeck = list;
-      if (resetIdx) currentIndex = 0;
-      if (currentIndex >= activeDeck.length) currentIndex = Math.max(0, activeDeck.length - 1);
+      if (resetIdx) {
+        currentIndex = 0;
+        state.roundCompleted = false;
+      } else {
+        const foundIdx = state.currentHanzi ? activeDeck.findIndex(c => c.hanzi === state.currentHanzi) : -1;
+        if (foundIdx >= 0) {
+          currentIndex = foundIdx;
+        } else {
+          currentIndex = Math.max(0, Math.min(Number(state.currentIndex) || 0, Math.max(0, activeDeck.length - 1)));
+        }
+      }
       isFlipped = false;
+      persistPosition();
       renderCard();
       updateStats();
+    }
+
+    function renderRoundBanner() {
+      const banner = document.getElementById('roundBanner');
+      const textEl = document.getElementById('roundBannerText');
+      const actionsEl = document.getElementById('roundBannerActions');
+      if (!banner || !textEl || !actionsEl) return;
+
+      actionsEl.innerHTML = '';
+      if (state.roundActive) {
+        banner.className = 'round-banner show in-review';
+        textEl.textContent = `🔁 Vòng ${state.roundNumber} (Ôn từ chưa nhớ) • Còn chưa nhớ vòng này: ${state.roundMissed.length}`;
+        const exitBtn = document.createElement('button');
+        exitBtn.type = 'button';
+        exitBtn.className = 'round-banner-btn';
+        exitBtn.textContent = '✕ Về danh sách gốc';
+        exitBtn.onclick = exitReviewRound;
+        actionsEl.appendChild(exitBtn);
+      } else if (state.roundMissed.length > 0) {
+        banner.className = 'round-banner show';
+        textEl.textContent = `📋 Vòng ${state.roundNumber} • Đã đánh dấu chưa nhớ: ${state.roundMissed.length} từ`;
+        const reviewNowBtn = document.createElement('button');
+        reviewNowBtn.type = 'button';
+        reviewNowBtn.className = 'round-banner-btn primary';
+        reviewNowBtn.textContent = `🔁 Ôn ngay ${state.roundMissed.length} từ chưa nhớ`;
+        reviewNowBtn.onclick = startNextReviewRound;
+        actionsEl.appendChild(reviewNowBtn);
+      } else {
+        banner.className = 'round-banner';
+      }
+    }
+
+    function renderRoundSummary() {
+      const total = activeDeck.length;
+      const knownCnt = state.roundKnown.length;
+      const missedCnt = state.roundMissed.length;
+
+      document.getElementById('rsTotal').textContent = String(total);
+      document.getElementById('rsKnown').textContent = String(knownCnt);
+      document.getElementById('rsMissed').textContent = String(missedCnt);
+
+      const iconEl = document.getElementById('roundSummaryIcon');
+      const titleEl = document.getElementById('roundSummaryTitle');
+      const subEl = document.getElementById('roundSummarySub');
+
+      if (missedCnt === 0) {
+        iconEl.textContent = '🏆';
+        titleEl.textContent = `Hoàn thành xuất sắc Vòng ${state.roundNumber}!`;
+        subEl.textContent = state.roundActive
+          ? 'Bạn đã ôn xong toàn bộ từ chưa nhớ trong vòng này.'
+          : 'Không có từ nào bị đánh dấu chưa nhớ trong vòng này.';
+      } else {
+        iconEl.textContent = '🎯';
+        titleEl.textContent = `Hoàn thành Vòng ${state.roundNumber}!`;
+        subEl.textContent = `Có ${missedCnt} từ chưa nhớ cần tách riêng để ôn lại ở Vòng ${state.roundNumber + 1}.`;
+      }
+
+      const chipsEl = document.getElementById('roundMissedChips');
+      chipsEl.innerHTML = '';
+      if (missedCnt > 0) {
+        const preview = state.roundMissed.slice(0, 18);
+        for (const hz of preview) {
+          const chip = document.createElement('span');
+          chip.className = 'missed-chip';
+          chip.textContent = hz;
+          chipsEl.appendChild(chip);
+        }
+        if (missedCnt > 18) {
+          const more = document.createElement('span');
+          more.className = 'missed-chip';
+          more.textContent = `+${missedCnt - 18} từ khác`;
+          chipsEl.appendChild(more);
+        }
+      }
+
+      const actionsEl = document.getElementById('roundSummaryActions');
+      actionsEl.innerHTML = '';
+
+      if (missedCnt > 0) {
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'round-cta';
+        nextBtn.textContent = `🔁 Bắt đầu Vòng ${state.roundNumber + 1} (${missedCnt} từ chưa nhớ)`;
+        nextBtn.onclick = startNextReviewRound;
+        actionsEl.appendChild(nextBtn);
+      } else if (state.roundActive) {
+        const doneBtn = document.createElement('button');
+        doneBtn.type = 'button';
+        doneBtn.className = 'round-cta';
+        doneBtn.textContent = '📚 Tuyệt vời! Về danh sách đầy đủ';
+        doneBtn.onclick = exitReviewRound;
+        actionsEl.appendChild(doneBtn);
+      }
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'act-btn';
+      retryBtn.textContent = '🔄 Học lại vòng này từ thẻ 1';
+      retryBtn.onclick = restartCurrentRound;
+      actionsEl.appendChild(retryBtn);
+
+      if (state.roundActive && missedCnt > 0) {
+        const exitBtn = document.createElement('button');
+        exitBtn.type = 'button';
+        exitBtn.className = 'act-btn';
+        exitBtn.textContent = '📚 Thoát vòng ôn, về danh sách đầy đủ';
+        exitBtn.onclick = exitReviewRound;
+        actionsEl.appendChild(exitBtn);
+      }
+
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'act-btn';
+      backBtn.textContent = '← Quay lại thẻ cuối';
+      backBtn.onclick = () => {
+        state.roundCompleted = false;
+        saveState();
+        renderCard();
+      };
+      actionsEl.appendChild(backBtn);
+    }
+
+    function startNextReviewRound() {
+      const validSet = new Set(allCards.map(c => c.hanzi));
+      let missed = state.roundMissed.filter(hz => validSet.has(hz));
+      if (!missed.length) {
+        showToast('Không có từ chưa nhớ để ôn!');
+        return;
+      }
+      if (state.sort === 'random') {
+        missed = fisherYatesShuffle(missed);
+      }
+      state.roundNumber = (state.roundNumber || 1) + 1;
+      state.roundActive = true;
+      state.roundDeckHanzi = missed;
+      state.roundKnown = [];
+      state.roundMissed = [];
+      state.roundCompleted = false;
+      applyFiltersAndSort(true);
+      showToast(`🔁 Vòng ${state.roundNumber}: Ôn ${missed.length} từ chưa nhớ`);
+    }
+
+    function restartCurrentRound() {
+      state.roundKnown = [];
+      state.roundMissed = [];
+      state.roundCompleted = false;
+      currentIndex = 0;
+      isFlipped = false;
+      persistPosition();
+      renderCard();
+      updateStats();
+      showToast(`🔄 Bắt đầu lại Vòng ${state.roundNumber} từ thẻ 1`);
+    }
+
+    function exitReviewRound() {
+      resetRoundTracking(true);
+      applyFiltersAndSort(true);
+      showToast('📚 Đã quay lại danh sách đầy đủ');
     }
 
     function renderColoredPinyin(card, targetEl = document.getElementById('backPinyin')) {
@@ -1506,14 +1921,30 @@
     function renderCard() {
       const fc = document.getElementById('flashcard');
       const empty = document.getElementById('emptyState');
+      const summary = document.getElementById('roundSummary');
 
       if (!activeDeck.length) {
         fc.style.display = 'none';
+        if (summary) summary.style.display = 'none';
         empty.style.display = 'flex';
         document.getElementById('counterText').textContent = '0 / 0';
+        renderRoundBanner();
         return;
       }
 
+      if (state.roundCompleted) {
+        fc.style.display = 'none';
+        empty.style.display = 'none';
+        if (summary) {
+          summary.style.display = 'flex';
+          renderRoundSummary();
+        }
+        document.getElementById('counterText').textContent = `V${state.roundNumber} • Xong ${activeDeck.length}/${activeDeck.length}`;
+        renderRoundBanner();
+        return;
+      }
+
+      if (summary) summary.style.display = 'none';
       fc.style.display = 'block';
       empty.style.display = 'none';
       fc.classList.toggle('flipped', isFlipped);
@@ -1606,7 +2037,9 @@
       }
 
       updateAudioBadge(card.audioId ? 'HD' : 'TTS');
-      document.getElementById('counterText').textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+      const prefix = (state.roundNumber > 1 || state.roundActive) ? `V${state.roundNumber} • ` : '';
+      document.getElementById('counterText').textContent = `${prefix}${currentIndex + 1} / ${activeDeck.length}`;
+      renderRoundBanner();
     }
 
     function updateStats() {
@@ -1616,12 +2049,35 @@
       document.getElementById('masteredText').textContent = `Đã thuộc ${known}/${total}`;
       document.getElementById('progressFill').style.width = `${pct}%`;
       document.getElementById('deckStats').textContent = `${total} từ vựng • ${pct}% đã thuộc`;
+      updateGroupSelectLabels();
+      renderRoundBanner();
     }
 
     function goCard(delta) {
       if (!activeDeck.length) return;
-      currentIndex = (currentIndex + delta + activeDeck.length) % activeDeck.length;
+      if (state.roundCompleted) {
+        if (delta < 0) {
+          state.roundCompleted = false;
+          currentIndex = activeDeck.length - 1;
+          isFlipped = false;
+          persistPosition();
+          renderCard();
+        }
+        return;
+      }
+      if (delta > 0 && currentIndex >= activeDeck.length - 1) {
+        state.roundCompleted = true;
+        persistPosition();
+        renderCard();
+        return;
+      }
+      if (delta < 0 && currentIndex <= 0) {
+        showToast('Đang ở thẻ đầu tiên của vòng');
+        return;
+      }
+      currentIndex += delta;
       isFlipped = false;
+      persistPosition();
       renderCard();
       if (state.autoPlay) {
         speakCard(activeDeck[currentIndex], state.preferredGender || 'female');
@@ -1629,9 +2085,16 @@
     }
 
     function markCurrent(status) {
-      if (!activeDeck.length) return;
+      if (!activeDeck.length || state.roundCompleted) return;
       const card = activeDeck[currentIndex];
       state.statusMap[card.hanzi] = status;
+      if (status === 'known') {
+        if (!state.roundKnown.includes(card.hanzi)) state.roundKnown.push(card.hanzi);
+        state.roundMissed = state.roundMissed.filter(hz => hz !== card.hanzi);
+      } else {
+        if (!state.roundMissed.includes(card.hanzi)) state.roundMissed.push(card.hanzi);
+        state.roundKnown = state.roundKnown.filter(hz => hz !== card.hanzi);
+      }
       saveState();
       updateStats();
       showToast(status === 'known' ? `Đã thuộc: ${card.hanzi}` : `Đưa vào ôn lại: ${card.hanzi}`);
@@ -1899,6 +2362,7 @@
         if (state.sort === 'random' && !randomSeedOrder.length) {
           randomSeedOrder = fisherYatesShuffle(allCards.map(c => c.hanzi));
         }
+        resetRoundTracking(true);
         saveState();
         syncControlUI();
         applyFiltersAndSort(true);
@@ -1906,7 +2370,16 @@
     });
 
     document.getElementById('reshuffleBtn').addEventListener('click', () => {
-      randomSeedOrder = fisherYatesShuffle(allCards.map(c => c.hanzi));
+      if (state.roundActive) {
+        state.roundDeckHanzi = fisherYatesShuffle(state.roundDeckHanzi);
+        state.roundKnown = [];
+        state.roundMissed = [];
+        state.roundCompleted = false;
+      } else {
+        randomSeedOrder = fisherYatesShuffle(allCards.map(c => c.hanzi));
+        state.randomSeedOrder = randomSeedOrder;
+        resetRoundTracking(false);
+      }
       applyFiltersAndSort(true);
       showToast('Đã trộn ngẫu nhiên lại bộ thẻ');
     });
@@ -1922,6 +2395,7 @@
 
     document.getElementById('groupSelect').addEventListener('change', (e) => {
       state.group = e.target.value;
+      resetRoundTracking(true);
       saveState();
       applyFiltersAndSort(true);
     });
@@ -2092,7 +2566,7 @@
         state.lastSyncAt = new Date().toISOString();
         state.lastSyncKind = kind;
         saveState();
-        initCardsFromSource(cards);
+        initCardsFromSource(cards, true);
         renderSyncStatus();
 
         const diff = cards.length - prevCount;
@@ -2175,19 +2649,31 @@
       state.lastSyncAt = null;
       state.lastSyncKind = '';
       saveState();
-      initCardsFromSource(INITIAL_VOCAB);
+      initCardsFromSource(INITIAL_VOCAB, false);
       renderSyncStatus();
       modalBackdrop.classList.remove('open');
       showToast('Đã khôi phục bộ từ gốc');
     });
 
+    document.getElementById('restartFromFirstBtn').addEventListener('click', () => {
+      restartCurrentRound();
+      modalBackdrop.classList.remove('open');
+    });
+
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
       state.statusMap = {};
+      resetRoundTracking(true);
+      state.currentIndex = 0;
+      state.currentHanzi = '';
       saveState();
-      renderCard();
-      updateStats();
+      applyFiltersAndSort(true);
       modalBackdrop.classList.remove('open');
       showToast('Đã đặt lại toàn bộ tiến độ');
+    });
+
+    window.addEventListener('pagehide', persistPosition);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistPosition();
     });
 
     // Register Service Worker on HTTPS / localhost
@@ -2198,7 +2684,14 @@
     // Boot
     syncControlUI();
     renderSyncStatus();
-    initCardsFromSource(Array.isArray(state.customDeck) && state.customDeck.length ? state.customDeck : INITIAL_VOCAB);
+    initCardsFromSource(Array.isArray(state.customDeck) && state.customDeck.length ? state.customDeck : INITIAL_VOCAB, true);
+    if (activeDeck.length > 0 && (currentIndex > 0 || state.roundActive || state.roundCompleted)) {
+      if (state.roundCompleted) {
+        showToast(`🎉 Tiếp tục tại kết quả Vòng ${state.roundNumber}`);
+      } else {
+        showToast(`▶ Tiếp tục Vòng ${state.roundNumber} — Thẻ ${currentIndex + 1}/${activeDeck.length} (${activeDeck[currentIndex].hanzi})`);
+      }
+    }
     if (state.syncUrl && state.autoSync && navigator.onLine) {
       syncFromCloud(true);
     }
