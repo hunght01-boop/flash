@@ -33,6 +33,8 @@ from pathlib import Path
 import edge_tts
 from pypinyin import Style, pinyin
 
+from hanviet_dict import CHAR_HANVIET, WORD_HANVIET_OVERRIDES, get_hanviet
+
 BASE_DIR = Path(__file__).resolve().parent
 MD_PATH = BASE_DIR / "tu_vung_tieng_trung.md"
 HTML_PATH = BASE_DIR / "index.html"
@@ -108,12 +110,14 @@ def parse_markdown(md_path: Path) -> tuple[list[dict], list[str]]:
             continue
 
         seen[hanzi] = line_no
+        hanviet = cells[4].strip() if len(cells) > 4 and cells[4].strip() else get_hanviet(hanzi)
         cards.append(
             {
                 "id": len(cards) + 1,
                 "audioId": make_audio_id(hanzi),
                 "hanzi": hanzi,
                 "pinyin": py,
+                "hanviet": hanviet,
                 "meaning": meaning,
                 "example": example,
                 "group": current_group,
@@ -200,7 +204,15 @@ def inject_into_html(cards: list[dict]) -> None:
         )
 
     payload = json.dumps(cards, ensure_ascii=False, separators=(",", ":"))
-    replacement = f"{DATA_START}\n    const INITIAL_VOCAB = {payload};\n    {DATA_END}"
+    hv_chars = json.dumps(CHAR_HANVIET, ensure_ascii=False, separators=(",", ":"))
+    hv_words = json.dumps(WORD_HANVIET_OVERRIDES, ensure_ascii=False, separators=(",", ":"))
+    replacement = (
+        f"{DATA_START}\n"
+        f"    const INITIAL_VOCAB = {payload};\n"
+        f"    const HANVIET_CHARS = {hv_chars};\n"
+        f"    const HANVIET_WORDS = {hv_words};\n"
+        f"    {DATA_END}"
+    )
     new_html = pattern.sub(lambda _: replacement, html, count=1)
     HTML_PATH.write_text(new_html, encoding="utf-8")
 
@@ -208,9 +220,9 @@ def inject_into_html(cards: list[dict]) -> None:
 def export_google_sheets_csv(cards: list[dict]) -> None:
     with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["Nhóm", "Từ (Chữ Hán)", "Phiên âm (Pinyin)", "Nghĩa tiếng Việt", "Ví dụ"])
+        writer.writerow(["Nhóm", "Từ (Chữ Hán)", "Phiên âm (Pinyin)", "Hán Việt", "Nghĩa tiếng Việt", "Ví dụ"])
         for c in cards:
-            writer.writerow([c["group"], c["hanzi"], c["pinyin"], c["meaning"], c["example"]])
+            writer.writerow([c["group"], c["hanzi"], c["pinyin"], c.get("hanviet", ""), c["meaning"], c["example"]])
 
 
 def check_integrity(cards: list[dict], warnings: list[str]) -> int:
