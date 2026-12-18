@@ -510,3 +510,100 @@
 | 多少个 | duōshao ge | bao nhiêu cái | 一共有多少个？ (Tổng cộng có bao nhiêu cái?) |
 | 多少杯茶 | duōshao bēi chá | bao nhiêu cốc trà | 一共点多少杯茶？ (Tổng cộng gọi bao nhiêu cốc trà?) |
 | 多少瓶水 | duōshao píng shuǐ | bao nhiêu chai nước | 会议需要多少瓶水？ (Cuộc họp cần bao nhiêu chai nước?) |
+
+---
+
+## Chủ đề Công việc & Cuộc sống hàng ngày
+
+| Từ (Chữ Hán) | Phiên âm (Pinyin) | Nghĩa tiếng Việt | Ví dụ |
+|---|---|---|---|
+| 简单 | jiǎndān | đơn giản, ngắn gọn | 今天我想简单介绍一下我的工作。 (Hôm nay tôi muốn giới thiệu ngắn gọn về công việc của mình.) |
+| 生活 | shēnghuó | cuộc sống, sinh hoạt | 我很喜欢我现在的生活。 (Tôi rất thích cuộc sống hiện tại của mình.) |
+| 大家 | dàjiā | mọi người | 大家好！大家工作都很忙。 (Xin chào mọi người! Mọi người làm việc đều rất bận.) |
+| 正在 | zhèngzài | đang (hành động đang diễn ra) | 现在我正在做一个大项目。 (Hiện tại tôi đang làm một dự án lớn.) |
+| 部 | bù | chiếc, bộ (lượng từ thang máy, điện thoại, phim) | 这个项目需要十部电梯。 (Dự án này cần mười chiếc thang máy.) |
+| 一切 | yīqiè | mọi thứ, tất cả | 虽然很辛苦，但是一切都很顺利。 (Mặc dù rất vất vả, nhưng mọi thứ đều rất thuận lợi.) |
+| 同事 | tóngshì | đồng nghiệp | 我的同事都很好。 (Đồng nghiệp của tôi đều rất tốt.) |
+| 上班 | shàngbān | đi làm, vào ca | 七点半我去上班。 (Bảy giờ rưỡi tôi đi làm.) |
+| 开始 | kāishǐ | bắt đầu | 八点开始工作。 (Tám giờ bắt đầu làm việc.) |
+| 跟 | gēn | với, cùng với; đi theo | 上午我经常跟经理和同事开会。 (Buổi sáng tôi thường họp với giám đốc và đồng nghiệp.) |
+| 附近 | fùjìn | gần, lân cận | 中午十二点我和同事去公司附近吃饭。 (Mười hai giờ trưa tôi cùng đồng nghiệp đi ăn ở gần công ty.) |
+| 有点 | yǒudiǎn | hơi, có chút | 下午有点累的时候，我喜欢喝一杯茶。 (Buổi chiều khi hơi mệt, tôi thích uống một cốc trà.) |
+| 回家 | huíjiā | về nhà | 下午五点半，我下班回家。 (Năm giờ rưỡi chiều tôi tan làm về nhà.) |
+| 家人 | jiārén | người nhà, gia đình | 有时候我回家和家人一起吃饭。 (Có lúc tôi về nhà ăn cơm cùng gia đình.) |
+| 外面 | wàimiàn | bên ngoài | 有时候我和朋友在外面吃晚饭。 (Có lúc tôi ăn tối cùng bạn bè ở bên ngoài.) |
+| 晚饭 | wǎnfàn | bữa tối, cơm tối | 晚饭以后，我喜欢去公园散步。 (Sau bữa tối, tôi thích đi dạo ở công viên.) |
+| 小时 | xiǎoshí | tiếng đồng hồ, giờ (khoảng thời gian) | 我在公园散步半个小时。 (Tôi đi dạo ở công viên nửa tiếng đồng hồ.) |
+| 水果 | shuǐguǒ | hoa quả, trái cây | 周末我们经常去商店买水果。 (Cuối tuần chúng tôi thường đi cửa hàng mua hoa quả.) |
+| 蔬菜 | shūcài | rau củ, rau xanh | 她每天都买新鲜的蔬菜。 (Cô ấy mỗi ngày đều mua rau củ tươi.) |
+| 开会 | kāihuì | họp, mở cuộc họp | 上午九点我们有一个会，要去开会。 (Chín giờ sáng chúng tôi có cuộc họp, phải đi họp.) |
+| 咖啡 | kāfēi | cà phê | 起床以后，我喝一杯水和一杯咖啡。 (Sau khi thức dậy, tôi uống một cốc nước và một cốc cà phê.) |
+
+---
+
+## Nghe 1A1 – 汉语听力教程第一册 (Bài 6–30)
+
+| Từ (Chữ Hán) | Phiên âm (Pinyin) | Nghĩa tiếng Việt | Ví dụ |
+|---|---|---|---|
+| 有 | yǒu | có | 我有三个孩子。 (Tôi có ba người con.) |
+| 法国人 | Fǎguórén | người Pháp | 他是法国人。 (Anh ấy là người Pháp.) |
+| 英国人 | Yīngguórén | người Anh | 那位老师是英国人。 (Vị giáo viên kia là người Anh.) |
+| 香蕉 | xiāngjiāo | quả chuối | 我买两斤苹果，三斤香蕉。 (Tôi mua hai cân táo, ba cân chuối.) |
+| 葡萄 | pútao | quả nho | 这里的葡萄很甜，也很便宜。 (Nho ở đây rất ngọt, cũng rất rẻ.) |
+| 价钱 | jiàqian | giá tiền, giá cả | 这件衣服的价钱很合适。 (Giá tiền của chiếc áo này rất hợp lý.) |
+| 工商银行 | Gōngshāng Yínháng | Ngân hàng Công Thương (Trung Quốc) | 我去工商银行换钱。 (Tôi đến Ngân hàng Công Thương đổi tiền.) |
+| 搬家 | bānjiā | chuyển nhà | 我们下个月要搬家了。 (Tháng sau chúng tôi sắp chuyển nhà rồi.) |
+| 那时候 | nà shíhou | lúc đó, hồi đó | 那时候我还在大学学习。 (Lúc đó tôi vẫn còn đang học đại học.) |
+| 拼音 | pīnyīn | phiên âm (Pinyin) | 学习汉语要先学拼音。 (Học tiếng Trung phải học phiên âm trước.) |
+| 汉字 | Hànzì | chữ Hán | 我觉得汉字很有意思。 (Tôi thấy chữ Hán rất thú vị.) |
+| 一样 | yīyàng | giống nhau, như nhau | 这两本书的价格一样。 (Giá của hai quyển sách này giống nhau.) |
+| 丈夫 | zhàngfu | chồng | 她的丈夫是一家公司的经理。 (Chồng cô ấy là giám đốc một công ty.) |
+| 常常 | chángcháng | thường xuyên, hay | 小李的爱人常常做饭。 (Vợ/chồng của Tiểu Lý thường xuyên nấu cơm.) |
+| 节 | jié | tiết (học); dịp lễ | 今天上午我们有四节课。 (Sáng nay chúng tôi có bốn tiết học.) |
+| 刘 | Liú | họ Lưu | 刘老师教我们听力课。 (Thầy/cô Lưu dạy chúng tôi môn nghe.) |
+| 牛 | Niú | họ Ngưu; con bò | 牛先生是我们的新同事。 (Ông Ngưu là đồng nghiệp mới của chúng tôi.) |
+| 饭馆 | fànguǎn | quán ăn, nhà hàng | 公司附近有一家很好的饭馆。 (Gần công ty có một nhà hàng rất ngon.) |
+| 祝 | zhù | chúc | 祝你生日快乐！ (Chúc bạn sinh nhật vui vẻ!) |
+| 快乐 | kuàilè | vui vẻ, hạnh phúc | 祝大家周末快乐！ (Chúc mọi người cuối tuần vui vẻ!) |
+| 礼物 | lǐwù | quà tặng, món quà | 这是我送给你的生日礼物。 (Đây là món quà sinh nhật tôi tặng bạn.) |
+| 公共汽车 | gōnggòng qìchē | xe buýt | 我每天坐公共汽车去上班。 (Mỗi ngày tôi đi xe buýt đi làm.) |
+| 机场 | jīchǎng | sân bay | 我下午去机场送朋友。 (Buổi chiều tôi ra sân bay tiễn bạn.) |
+| 晚会 | wǎnhuì | dạ hội, buổi tiệc tối | 周六晚上我们去参加一个音乐晚会。 (Tối thứ Bảy chúng tôi đi tham gia một buổi dạ hội âm nhạc.) |
+| 西安 | Xī'ān | Tây An (thành phố Trung Quốc) | 他十月三号在西安参观。 (Ngày 3 tháng 10 anh ấy tham quan ở Tây An.) |
+| 香港 | Xiānggǎng | Hồng Kông | 我下周要去香港出差。 (Tuần sau tôi phải đi công tác Hồng Kông.) |
+| 比赛 | bǐsài | thi đấu, cuộc thi | 昨天他去参加足球比赛了。 (Hôm qua anh ấy đi tham gia thi đấu bóng đá rồi.) |
+| 歌 | gē | bài hát | 这首歌非常好听。 (Bài hát này nghe rất hay.) |
+| 包 | bāo | túi, cặp, bao | 她的包比较小。 (Chiếc túi của cô ấy tương đối nhỏ.) |
+| 书架 | shūjià | giá sách, kệ sách | 书架上有很多汉语书。 (Trên giá sách có rất nhiều sách tiếng Trung.) |
+| 走路 | zǒulù | đi bộ | 我每天走路去公园散步。 (Mỗi ngày tôi đi bộ ra công viên đi dạo.) |
+| 婚礼 | hūnlǐ | lễ cưới, đám cưới | 星期天我要去参加朋友的婚礼。 (Chủ nhật tôi phải đi dự đám cưới bạn.) |
+| 成绩 | chéngjì | thành tích, điểm số | 小张今天考试成绩很不错。 (Hôm nay Tiểu Trương thi được điểm rất khá.) |
+| 地图 | dìtú | bản đồ | 请给我一张北京地图。 (Làm ơn cho tôi một tấm bản đồ Bắc Kinh.) |
+| 结束 | jiéshù | kết thúc | 会议五点半结束了。 (Cuộc họp đã kết thúc lúc năm giờ rưỡi.) |
+| 书展 | shūzhǎn | triển lãm sách, hội sách | 周末我想去参观国际书展。 (Cuối tuần tôi muốn đi tham quan hội sách quốc tế.) |
+| 情况 | qíngkuàng | tình hình, tình huống | 请介绍一下项目的情况。 (Xin hãy giới thiệu tình hình của dự án.) |
+| 衬衣 | chènyī | áo sơ mi | 这件白衬衣很合适。 (Chiếc áo sơ mi trắng này rất vừa vặn.) |
+| 春节 | Chūnjié | Tết Nguyên Đán | 春节的时候我们全家团聚。 (Dịp Tết Nguyên Đán cả nhà chúng tôi sum họp.) |
+| 出租 | chūzū | cho thuê (出租车 = taxi) | 这套房子要出租。 (Căn nhà này đang cho thuê.) |
+| 记者 | jìzhě | phóng viên, nhà báo | 记者正在采访队长。 (Phóng viên đang phỏng vấn đội trưởng.) |
+| 采访 | cǎifǎng | phỏng vấn | 明天有记者来采访我们公司。 (Ngày mai có phóng viên đến phỏng vấn công ty chúng tôi.) |
+| 甲级队 | jiǎjíduì | đội hạng Nhất / đội tuyển hạng A | 他以前是甲级队的运动员。 (Trước đây anh ấy là vận động viên đội hạng Nhất.) |
+| 队长 | duìzhǎng | đội trưởng | 我们的队长非常有经验。 (Đội trưởng của chúng tôi rất có kinh nghiệm.) |
+| 热 | rè | nóng | 今天天气非常热。 (Hôm nay thời tiết rất nóng.) |
+| 空调 | kōngtiáo | máy điều hòa | 房间里很热，请打开空调吧。 (Trong phòng nóng quá, làm ơn bật điều hòa đi.) |
+| 凉快 | liángkuai | mát mẻ | 打开窗户以后凉快多了。 (Sau khi mở cửa sổ thì mát mẻ hơn nhiều.) |
+| 客人 | kèrén | khách, khách mời | 一会儿有客人来我们家。 (Một lát nữa có khách đến nhà chúng tôi.) |
+| 西瓜 | xīguā | dưa hấu | 夏天吃西瓜非常舒服。 (Mùa hè ăn dưa hấu rất sảng khoái.) |
+| 擦 | cā | lau, chùi | 请把桌子和窗户擦干净。 (Làm ơn lau sạch bàn và cửa sổ.) |
+| 窗户 | chuānghu | cửa sổ | 请打开窗户通通风。 (Làm ơn mở cửa sổ cho thoáng gió.) |
+| 通风 | tōngfēng | thông gió, thoáng khí | 房间要经常开窗通风。 (Trong phòng cần thường xuyên mở cửa thông gió.) |
+| 航空 | hángkōng | hàng không | 我想寄一封航空信。 (Tôi muốn gửi một lá thư gửi đường hàng không.) |
+| 寒假 | hánjià | kỳ nghỉ đông | 寒假的时候我打算去旅游。 (Kỳ nghỉ đông tôi dự định đi du lịch.) |
+| 抽烟 | chōuyān | hút thuốc | 办公室里不能抽烟。 (Trong văn phòng không được hút thuốc.) |
+| 困 | kùn | buồn ngủ | 昨晚睡得太晚，今天有点困。 (Tối qua ngủ muộn quá, hôm nay hơi buồn ngủ.) |
+| 还 | huán | trả lại (mượn rồi trả) | 这本书看完了，我要还给图书馆。 (Quyển sách này đọc xong rồi, tôi phải trả lại thư viện.) |
+| 辅导 | fǔdǎo | phụ đạo, hướng dẫn, kèm học | 老师经常耐心辅导我们学习。 (Thầy cô thường kiên nhẫn phụ đạo chúng tôi học.) |
+| 清楚 | qīngchu | rõ ràng | 他说得很清楚，我听懂了。 (Anh ấy nói rất rõ ràng, tôi nghe hiểu rồi.) |
+| 爷爷 | yéye | ông nội | 爷爷七十多岁了，身体还很好。 (Ông nội hơn 70 tuổi rồi mà sức khỏe vẫn rất tốt.) |
+| 健康 | jiànkāng | khỏe mạnh, sức khỏe | 每天运动对身体健康很好。 (Mỗi ngày vận động rất tốt cho sức khỏe.) |
+| 冬泳 | dōngyǒng | bơi mùa đông | 爷爷每天坚持冬泳。 (Ông nội mỗi ngày đều kiên trì bơi mùa đông.) |

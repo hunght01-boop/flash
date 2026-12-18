@@ -1,9 +1,10 @@
-const CACHE_NAME = 'cn-flashcard-v5';
+const CACHE_NAME = 'cn-flashcard-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './flashcard_writer.html',
   './dictation_player.html',
+  './pinyin.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'

@@ -615,13 +615,18 @@
     /* App Switcher Bar */
     .app-nav {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 4px;
       width: 100%;
+    }
+    @media (max-width: 480px) {
+      .app-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     .app-nav-link {
       min-height: 38px;
@@ -741,6 +746,7 @@
       <a class="app-nav-link" href="index.html">🃏 Flashcard</a>
       <a class="app-nav-link active" href="flashcard_writer.html" aria-current="page">✍️ Luyện viết</a>
       <a class="app-nav-link" href="dictation_player.html">🎧 Nghe chép</a>
+      <a class="app-nav-link" href="pinyin.html">🔤 Pinyin</a>
     </nav>
 
     <header>

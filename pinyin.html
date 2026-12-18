@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Âm Hán · Luyện Pinyin</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(window.tailwind)tailwind.config={darkMode:'class'}</script>
+<style>
+:root{--bg:#f4f6fa;--card:white;--ink:#192340;--sub:#596780;--line:#dee4ef;--soft:#eeedff;--accent:#5643cd}
+.dark{color-scheme:dark;--bg:#101323;--card:#1b2136;--ink:#f0f2ff;--sub:#b5bed4;--line:#38405a;--soft:#302958;--accent:#b8acff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui}header,nav,section,dialog{background:var(--card)}header{border-bottom:1px solid var(--line)}.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wrap{max-width:980px;margin:auto;padding:16px}.grow{flex:1}strong,h1,h2{font-weight:750}h1{font-size:26px;margin:22px 0 14px}h2{font-size:19px;margin:10px 0}small,p{color:var(--sub)}p{margin:12px 0}button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:600}button:hover,.active{color:var(--accent);background:var(--soft);border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}.primary,.primary:hover,#play{background:#604be0;color:white;border-color:transparent}.primary:hover,#play:hover{background:#4935c2}nav{padding:6px;border-radius:16px;flex-wrap:nowrap}nav button{flex:1;border:0}section,dialog{padding:24px;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 24px #20346506}dialog{margin:auto;color:inherit;width:min(94vw,550px);max-height:90dvh}dialog::backdrop{background:#11193690}dialog button,dialog input{margin:4px 0}.center{text-align:center}.center .row{justify-content:center}.big{font-size:clamp(32px,6vw,58px);margin:16px 0;overflow-wrap:anywhere}#play{display:block;margin:32px auto 22px;border-radius:50%;width:104px;height:104px;box-shadow:0 0 0 10px var(--soft),0 10px 22px #604be044}#answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:580px;margin:24px auto}#answers button{font-size:26px;padding:20px 8px;position:relative}kbd{position:absolute;left:10px;top:8px;font:13px system-ui;color:var(--sub)}.good,.bad{opacity:1!important;background:#dcfce7!important;color:#126445!important}.bad{background:#ffe3e5!important;color:#ae203c!important}.entry{display:grid;grid-template-columns:1fr 1fr 2fr 2fr auto;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;gap:5px;overflow-wrap:anywhere}progress{width:100%;accent-color:#604be0;height:9px;display:block}#notice{font-size:13px;text-align:center;color:var(--sub)}#brand{font-size:21px;color:var(--accent)}canvas{max-width:100%}svg{display:inline-block;vertical-align:middle}#feedback{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:650px){nav{position:fixed;bottom:0;left:0;right:0;z-index:2;border-radius:0;gap:0;padding:8px 2px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}nav button{padding:12px 0;font-size:13px}.wrap,section{padding:14px}body{padding-bottom:90px}#progress{order:5;flex-basis:100%}header button{padding:7px}header .row{font-size:13px;gap:6px}#brand{margin-right:auto;font-size:17px}.entry{font-size:13px;grid-template-columns:1fr 1fr 1.6fr 1.6fr auto}.entry button{padding:6px}kbd{display:none}h1{font-size:22px}.row{gap:6px}button{padding:9px}}
+#ruletable{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}#ruletable th,#ruletable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}#ruletable tbody tr{cursor:pointer}#ruletable tbody tr:hover,#ruletable tbody tr.active{background:var(--soft)}
+.app-nav-wrap{max-width:980px;margin:0 auto;padding:10px 16px 0}
+.app-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.app-nav-link{min-height:36px;padding:6px 8px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background .15s ease,color .15s ease;white-space:nowrap}
+.app-nav-link:hover{background:var(--soft);color:var(--ink)}
+.app-nav-link.active{background:var(--soft);color:var(--accent)}
+@media(max-width:650px){.app-nav-wrap{padding:10px 14px 0}}
+@media(max-width:480px){.app-nav{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="app-nav-wrap"><div class="app-nav" role="navigation" aria-label="Chuyển đổi công cụ học"><a class="app-nav-link" href="index.html">🃏 Flashcard</a><a class="app-nav-link" href="flashcard_writer.html">✍️ Luyện viết</a><a class="app-nav-link" href="dictation_player.html">🎧 Nghe chép</a><a class="app-nav-link active" href="pinyin.html" aria-current="page">🔤 Pinyin</a></div></div>
+<header><div class="wrap row"><strong id="brand">声 Âm Hán</strong><div class="grow" id="progress"></div><span id="stats"></span><button id="rate" onclick="state.rate=state.rate===1?.7:1;save()" title="Tốc độ đọc"></button><button onclick="state.dark=!state.dark;save()" aria-label="Đổi sáng tối" id="theme"></button><button onclick="settings()">⚙ Cài đặt</button></div></header>
+<div class="wrap"><nav id="tabs"></nav><main id="app"></main><p id="notice" role="status"></p></div>
+<dialog id="modal"></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),app=$('app'),modal=$('modal')
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const rules=['nh → r','-m → -n','tr/ch → zh/ch','-c/-t/-p mất âm cuối','-nh/-ng → -ng','gi/k/c → j','h → h/x','ph → f','v → w','th → sh/t','đ → d/t','Đa âm/Ngoại lệ']
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1)
+const words=[];
+`人 人 rén nhân
+日 日 rì nhật
+热 熱 rè nhiệt
+认识 認識 rèn shi nhận thức
+日本 日本 rì běn nhật bản
+/
+心 心 xīn tâm
+三 三 sān tam
+南 南 nán nam
+今 今 jīn kim
+音乐 音楽 yīn yuè âm nhạc
+关心 関心 guān xīn quan tâm
+安心 安心 ān xīn an tâm
+/
+中国 中国 zhōng guó trung quốc
+中间 中間 zhōng jiān trung gian
+准备 準備 zhǔn bèi chuẩn bị
+茶 茶 chá trà
+中 中 zhōng trung
+长 長 cháng trường
+出 出 chū xuất
+/
+学习 学習 xué xí học tập
+学生 学生 xué shēng học sinh
+大学 大学 dà xué đại học
+学校 学校 xué xiào học hiệu
+一 一 yī nhất
+六 六 liù lục
+十 十 shí thập
+特别 特別 tè bié đặc biệt
+/
+明天 明天 míng tiān minh thiên
+公司 公司 gōng sī công ty
+工作 工作 gōng zuò công tác
+运动 運動 yùn dòng vận động
+银行 銀行 yín háng ngân hàng
+电影 電影 diàn yǐng điện ảnh
+高兴 高興 gāo xìng cao hứng
+名字 名字 míng zi danh tự
+/
+经济 経済 jīng jì kinh tế
+家 家 jiā gia
+教室 教室 jiào shì giáo thất
+教育 教育 jiào yù giáo dục
+机会 機会 jī huì cơ hội
+经验 経験 jīng yàn kinh nghiệm
+今年 今年 jīn nián kim niên
+介绍 介紹 jiè shào giới thiệu
+/
+好 好 hǎo hảo
+汉语 漢語 hàn yǔ hán ngữ
+幸福 幸福 xìng fú hạnh phúc
+现在 現在 xiàn zài hiện tại
+回答 回答 huí dá hồi đáp
+希望 希望 xī wàng hy vọng
+红 紅 hóng hồng
+/
+方法 方法 fāng fǎ phương pháp
+发现 発現 fā xiàn phát hiện
+房间 房間 fáng jiān phòng gian
+风 風 fēng phong
+分 分 fēn phân
+附近 附近 fù jìn phụ cận
+服务 服務 fú wù phục vụ
+/
+文化 文化 wén huà văn hóa
+问题 問題 wèn tí vấn đề
+文 文 wén văn
+晚上 晩上 wǎn shang vãn thượng
+万 万 wàn vạn
+王 王 wáng vương
+/
+时间 時間 shí jiān thời gian
+世界 世界 shì jiè thế giới
+水 水 shuǐ thủy
+书 書 shū thư
+天 天 tiān thiên
+身体 身体 shēn tǐ thân thể
+城市 城市 chéng shì thành thị
+/
+电 電 diàn điện
+电脑 電脳 diàn nǎo điện não
+电话 電話 diàn huà điện thoại
+大 大 dà đại
+地图 地図 dì tú địa đồ
+动物 動物 dòng wù động vật
+同学 同学 tóng xué đồng học
+东西 東西 dōng xi đông tây
+/
+社会 社会 shè huì xã hội
+安全 安全 ān quán an toàn
+快乐 快楽 kuài lè khoái lạc
+旅行 旅行 lǚ xíng lữ hành
+还是 還是 hái shi hoàn thị
+老师 老師 lǎo shī lão sư
+朋友 朋友 péng you bằng hữu
+明白 明白 míng bai minh bạch
+孩子 孩子 hái zi hài tử
+喜欢 喜歓 xǐ huan hỉ hoan
+可乐 可楽 kě lè khả lạc`.split('\n/\n').forEach((group,i)=>group.split('\n').forEach(line=>{
+let [simplified,shinjitai,...a]=line.split(' ')
+words.push({simplified,shinjitai,pinyin:a.splice(0,simplified.length).join(' '),hanViet:cap(a.join(' ')),ruleTag:rules[i]})
+}))
+const sentences=`我爱中国|wǒ ài zhōng guó|ngã ái trung quốc|Tôi yêu Trung Quốc.
+我是学生|wǒ shì xué shēng|ngã thị học sinh|Tôi là học sinh.
+他是老师|tā shì lǎo shī|tha thị lão sư|Anh ấy là giáo viên.
+你好吗|nǐ hǎo ma|nhĩ hảo ma|Bạn khỏe không?
+我很好|wǒ hěn hǎo|ngã ngận hảo|Tôi rất khỏe.
+她在学校|tā zài xué xiào|tha tại học hiệu|Cô ấy đang ở trường.
+我想喝茶|wǒ xiǎng hē chá|ngã tưởng hát trà|Tôi muốn uống trà.
+你喝水吗|nǐ hē shuǐ ma|nhĩ hát thủy ma|Bạn uống nước không?
+今天很热|jīn tiān hěn rè|kim thiên ngận nhiệt|Hôm nay rất nóng.
+明天见|míng tiān jiàn|minh thiên kiến|Hẹn mai gặp.
+我有时间|wǒ yǒu shí jiān|ngã hữu thời gian|Tôi có thời gian.
+请进|qǐng jìn|thỉnh tiến|Mời vào.
+请坐|qǐng zuò|thỉnh tọa|Mời ngồi.
+现在几点|xiàn zài jǐ diǎn|hiện tại kỷ điểm|Bây giờ mấy giờ?
+我喜欢音乐|wǒ xǐ huan yīn yuè|ngã hỉ hoan âm nhạc|Tôi thích âm nhạc.
+我们去学校|wǒ men qù xué xiào|ngã môn khứ học hiệu|Chúng tôi đến trường.
+他在工作|tā zài gōng zuò|tha tại công tác|Anh ấy đang làm việc.
+我会说汉语|wǒ huì shuō hàn yǔ|ngã hội thuyết hán ngữ|Tôi biết nói tiếng Trung.
+这是我的书|zhè shì wǒ de shū|giá thị ngã đích thư|Đây là sách của tôi.
+我有问题|wǒ yǒu wèn tí|ngã hữu vấn đề|Tôi có câu hỏi.
+请看地图|qǐng kàn dì tú|thỉnh khán địa đồ|Xin xem bản đồ.
+他很高兴|tā hěn gāo xìng|tha ngận cao hứng|Anh ấy rất vui.
+我想回家|wǒ xiǎng huí jiā|ngã tưởng hồi gia|Tôi muốn về nhà.
+你喜欢运动吗|nǐ xǐ huan yùn dòng ma|nhĩ hỉ hoan vận động ma|Bạn thích thể thao không?
+我在银行|wǒ zài yín háng|ngã tại ngân hàng|Tôi đang ở ngân hàng.`.split('\n').map(s=>{let [simplified,pinyin,hanViet,meaning]=s.split('|');return {simplified,pinyin,hanViet:cap(hanViet),meaning}})
+
+const defaults={cards:{},scores:[],right:0,wrong:0,chain:0,days:0,last:0}
+let state={...defaults,extra:[],auto:true,rate:1,model:'gemini-2.5-flash',key:''}
+try{Object.assign(state,JSON.parse(localStorage.amhan||'{}'))}catch{}
+words.push(...state.extra)
+const id=w=>w.simplified+'|'+w.pinyin,today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+function save(){
+document.documentElement.classList.toggle('dark',!!state.dark)
+$('theme').textContent=state.dark?'☀':'☾'
+$('rate').textContent=state.rate+'×'
+let n=Object.keys(state.cards).length
+$('progress').innerHTML='Đã học '+n+' / '+words.length+' thẻ<progress value="'+n+'" max="'+words.length+'"></progress>'
+$('stats').textContent='🔥 '+(today()-state.last>1?0:state.days)+' ngày · ✓ '+state.chain+' liên tiếp'
+try{localStorage.amhan=JSON.stringify(state)}catch{$('notice').textContent='Không thể lưu dữ liệu trên thiết bị.'}
+}
+function track(ok){
+if(today()!=state.last){state.days=today()-state.last===1?state.days+1:1;state.last=today()}
+if(ok!==undefined){state[ok?'right':'wrong']++;state.chain=ok?state.chain+1:0}
+save()
+}
+let synth=window.speechSynthesis,voice,serial=0,timer,job,tab=0
+function voices(){
+voice=synth?.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang))
+$('notice').textContent=voice?'':'Chưa tìm thấy giọng zh-CN. Hãy cài giọng tiếng Trung phổ thông trên thiết bị.'
+}
+if(synth)synth.onvoiceschanged=voices
+voices()
+function stopVoice(){serial++;synth?.cancel()}
+function say(han,done){
+stopVoice()
+if(!synth)return done?.()
+let token=serial,u=new SpeechSynthesisUtterance(han)
+u.lang='zh-CN';if(voice)u.voice=voice;u.rate=state.rate
+function end(){if(token===serial){serial++;done?.()}}
+u.onend=end;u.onerror=()=>{if(token===serial)$('notice').textContent='Không phát được giọng mẫu. Hãy kiểm tra giọng zh-CN.';end()}
+synth.speak(u)
+if(done)setTimeout(end,3000+han.length*950)
+}
+function clean(){clearTimeout(timer);stopVoice();cancelJob()}
+function go(i){
+clean();tab=i
+$('tabs').innerHTML=['Luyện tai','Quy luật','Gõ Pinyin','Đọc đuổi'].map((x,j)=>'<button class="'+(i===j?'active':'')+'" onclick="go('+j+')">'+x+'</button>').join('')
+;[ear,lookup,typeCard,shadow][i]()
+}
+const sets=[
+['八趴 bā pā','低踢 dī tī','姑哭 gū kū','鸡七 jī qī','猪出 zhū chū','租粗 zū cū'],
+['早找 zǎo zhǎo','草炒 cǎo chǎo','三山 sān shān','资知 zī zhī','词池 cí chí','四是 sì shì','西诗 xī shī','鸡知 jī zhī','七吃 qī chī'],
+['妈麻马骂 mā má mǎ mà','衣姨椅意 yī yí yǐ yì','诗十史是 shī shí shǐ shì','汤糖躺烫 tāng táng tǎng tàng','猫毛卯帽 māo máo mǎo mào','飞肥匪费 fēi féi fěi fèi']]
+let group=0,letters,options,answer,locked
+const random=n=>Math.floor(Math.random()*n)
+function ear(){
+clean()
+let list=sets[group]
+;[letters,...options]=list[random(list.length)].split(' ')
+answer=random(options.length);locked=false
+app.innerHTML=`<h1>Luyện tai</h1><section class="center"><div class="row">`+['Bật hơi','Vị trí lưỡi','Thanh điệu'].map((x,i)=>'<button class="'+(group===i?'active':'')+'" onclick="group='+i+';ear()">'+x+'</button>').join('')+`</div>
+<button id="play" onclick="replay()" aria-label="Nghe lại"><svg width="54" height="50" viewBox="0 0 54 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 21v8M14 13v24M23 5v40M32 16v18M41 10v30M50 21v8"/></svg></button>
+<h2>Bạn nghe thấy âm nào?</h2><button onclick="replay()" id="start">Bắt đầu</button><div id="answers">`+options.map((x,i)=>'<button onclick="choose('+i+')"><kbd>'+(i+1)+'</kbd>'+x+'</button>').join('')+`</div><div id="result" role="status"></div><small>Nhấn số để chọn · Phím cách để nghe lại</small></section>`
+replay()
+}
+function replay(){say(letters[answer]);setTimeout(()=>{if($('start')&&synth?.speaking)$('start').hidden=true},120)}
+function choose(i){
+if(locked||!options[i])return
+locked=true
+let ok=i===answer,b=$('answers').children
+track(ok);b[answer].className='good'
+for(let el of b)el.disabled=true
+if(ok){$('result').innerHTML='<p>Chính xác! '+letters[answer]+' · '+options[answer]+'</p>';timer=setTimeout(ear,900)}
+else{
+b[i].className='bad'
+$('result').innerHTML='<strong>Âm đúng '+letters[answer]+' · '+options[answer]+'</strong><p>'+['p, t, k, q, ch, c bật luồng hơi mạnh. b, d, g, j, zh, z bật hơi yếu.','z/c/s sát răng trên, zh/ch/sh cong đầu lưỡi lên. j/q/x nâng mặt lưỡi về ngạc cứng. Chữ i sau hai nhóm đầu có âm khác i sau j/q/x.','Thanh 1 cao ngang, 2 đi lên, 3 hạ thấp rồi lên khi đọc riêng, 4 hạ mạnh.'][group]+'</p><button class="primary" onclick="ear()">Câu tiếp →</button><br>'
+say(letters[answer],()=>say(letters[i]))
+}
+}
+document.addEventListener('keydown',e=>{
+if(tab||modal.open||e.isComposing||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+if(e.code==='Space'){e.preventDefault();replay()}else if(/^[1-4]$/.test(e.key))choose(+e.key-1)
+})
+const ruleInfo=[
+['nhân · nhật · nhiệt','rén · rì · rè','nh- thường thành r-'],
+['tâm · tam · nam','xīn · sān · nán','Quan thoại không còn âm cuối -m'],
+['trung · trà · chuẩn','zhōng · chá · zhǔn','tr-/ch- thường thành zh-/ch- (uốn lưỡi)'],
+['học · lục · thập','xué · liù · shí','Bỏ hẳn phụ âm cuối -c, -t, -p'],
+['minh · ảnh · đồng','míng · yǐng · tóng','-nh, -ng thường thành -ng / -ing'],
+['kinh · gia · giáo','jīng · jiā · jiào','gi-, k-, c- trước i/ü thường thành j-'],
+['hảo · hán · hiện','hǎo · hàn · xiàn','h- giữ h-, nhưng trước i/ü thường thành x-'],
+['phương · phong · phân','fāng · fēng · fēn','ph- thường thành f-'],
+['văn · vạn · vương','wén · wàn · wáng','v- thường thành w-'],
+['thời · thủy · thiên','shí · shuǐ · tiān','th- tách hai hướng: sh- hoặc t-'],
+['điện · đại · đồng','diàn · dà · tóng','đ- thường thành d-, một phần thành t-'],
+['xã · lão · bằng','shè · lǎo · péng','Không khớp gọn một quy luật, nên học theo từ']]
+let filter=-1
+function lookup(){
+app.innerHTML='<h1>Hán Việt → Pinyin</h1><section><p>Đây là những xu hướng thường gặp, có ngoại lệ. Mỗi từ được xếp theo một âm tiêu biểu.</p><div style="overflow-x:auto"><table id="ruletable"><thead><tr><th>Quy luật</th><th>Hán Việt</th><th>Pinyin</th><th>Ghi nhớ</th></tr></thead><tbody>'+rules.map((r,i)=>'<tr onclick="filter='+i+';rows()"><td><b>'+r+'</b></td>'+ruleInfo[i].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><br><div class="row">'+['Tất cả',...rules].map((x,i)=>'<button onclick="filter='+(i-1)+';rows()" class="rule">'+x+'</button>').join('')+'</div><br><input class="w-full" style="width:100%" id="search" placeholder="Tìm chữ Hán, Kanji, Hán Việt hoặc Pinyin" oninput="rows()"><div class="entry"><b>Giản thể</b><b>Kanji</b><b>Hán Việt</b><b>Pinyin</b><small>Nghe</small></div><div id="rows"></div></section>'
+rows()
+}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\p{M}\s]/gu,'')
+function rows(){
+document.querySelectorAll('.rule').forEach((b,i)=>b.classList.toggle('active',filter===i-1))
+document.querySelectorAll('#ruletable tbody tr').forEach((r,i)=>r.classList.toggle('active',filter===i))
+let q=fold($('search').value)
+$('rows').innerHTML=words.map((w,i)=>{
+let fields=[w.simplified,w.shinjitai,w.hanViet,w.pinyin]
+return (filter<0||w.ruleTag===rules[filter])&&fields.some(s=>fold(s).includes(q))?'<div class="entry">'+fields.map(x=>'<span>'+esc(x)+'</span>').join('')+'<button onclick="say(words['+i+'].simplified)">▶</button></div>':''
+}).join('')||'Không tìm thấy từ.'
+}
+function normalizePin(s){
+return s.toLowerCase().replace(/u:/g,'ü').normalize('NFD').replace(/u\u0308/g,'v').replace(/[\s'’]/g,'').replace(/5/g,'0')
+}
+function matches(input,target){
+let a=normalizePin(input),parts=target.split(' ').map(normalizePin),marks='\u0304\u0301\u030c\u0300'
+let plain=x=>x.replace(/[\u0304\u0301\u030c\u0300]/g,'')
+if(a===parts.map(plain).join(''))return true
+return parts.every(x=>{
+let tone=[...x].find(c=>marks.includes(c)),num=plain(x)+(marks.indexOf(tone)+1)
+let prefix=a.startsWith(num)?num:x
+if(!a.startsWith(prefix))return false
+a=a.slice(prefix.length);return true
+})&&!a
+}
+let card,failed,kanji=false,hv=false
+function typeCard(){
+let due=words.filter(w=>state.cards[id(w)]?.due<=Date.now()).sort((a,b)=>state.cards[id(a)].due-state.cards[id(b)].due)
+card=due[0]||words.find(w=>!state.cards[id(w)])
+if(!card){app.innerHTML='<h1>Đã ôn xong</h1><section>Chưa có thẻ đến hạn. <button onclick="typeCard()">Kiểm tra lại</button></section>';return}
+failed=false
+app.innerHTML=`<h1>Nhìn chữ → Gõ Pinyin</h1><section class="center"><div class="row"><label><input type="checkbox" onchange="kanji=this.checked;hints()" `+(kanji?'checked':'')+`> Hiện Kanji Nhật</label><label><input type="checkbox" onchange="hv=this.checked;hints()" `+(hv?'checked':'')+`> Hiện Hán Việt</label></div><div class="big">`+esc(card.simplified)+`</div><p id="hint"></p><input id="pin" autocomplete="off" autocapitalize="off" placeholder="Nhập Pinyin" style="width:300px"><p>Ví dụ · jingji, jīng jì hoặc jing1ji4</p><button id="check" class="primary" onclick="checkPin()">Kiểm tra ↵</button><div id="result"></div></section>`
+hints();$('pin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)checkPin()};$('pin').focus()
+}
+function hints(){$('hint').textContent=[kanji&&card.shinjitai,hv&&card.hanViet].filter(Boolean).join(' · ')}
+function schedule(g){
+let old=state.cards[id(card)]||{ease:2.5,n:0,interval:0}
+let interval=g===0?1/1440:g===1?Math.max(1,Math.round(old.interval*1.2)):Math.round((old.n===0?1:old.n===1?6:old.interval*old.ease)*(g===3?2:1))
+return {interval,n:g?old.n+1:0,ease:Math.max(1.3,old.ease+[-.2,-.15,0,.15][g]),due:Date.now()+interval*86400000}
+}
+function grade(g){state.cards[id(card)]=schedule(g);save();typeCard()}
+function checkPin(){
+let p=$('pin'),v=p.value.trim(),t=card.pinyin
+if(!v||p.disabled)return
+let ok=matches(v,t);track(ok)
+if(!ok){
+failed=true
+let a=normalizePin(v).normalize('NFC'),b=normalizePin(t).normalize('NFC')
+if(/\d/.test(a))b=t.split(' ').map(x=>{let y=normalizePin(x),m=y.match(/[\u0304\u0301\u030c\u0300]/);return fold(y)+(m?'\u0304\u0301\u030c\u0300'.indexOf(m[0])+1:0)}).join('')
+else if(a===fold(a))b=fold(b)
+$('result').innerHTML='<p>'+[...a].map((x,i)=>x===b[i]?esc(x):'<mark class="bad">'+esc(x)+'</mark>').join('')+(a.length<b.length?'<mark class="bad">…</mark>':'')+'</p>Đáp án <b>'+esc(t)+'</b> · Hãy thử lại'
+p.select();return
+}
+p.disabled=$('check').disabled=true;say(card.simplified)
+$('result').innerHTML='<h2 class="good">'+esc(t)+'</h2>'
+if(state.auto||failed)timer=setTimeout(()=>grade(failed?0:2),1250)
+else $('result').innerHTML+='<div class="row">'+['Quên','Khó','Tốt','Dễ'].map((x,i)=>'<button onclick="grade('+i+')">'+x+' · '+(i?schedule(i).interval+' ngày':'1 phút')+'</button>').join('')+'</div>'
+}
+
+let sentence=false,pos=0,showPin=true,target
+function shadow(step=0){
+clean()
+let list=sentence?sentences:words.filter(w=>[...w.simplified].length===2)
+pos=(pos+step+list.length)%list.length;target=list[pos]
+app.innerHTML=`<h1>Đọc đuổi</h1><section class="center"><div class="row"><select aria-label="Chế độ" onchange="sentence=!!this.selectedIndex;pos=0;shadow()"><option>Từ</option><option `+(sentence?'selected':'')+`>Câu</option></select><button onclick="shadow(-1)">← Trước</button>`+(pos+1)+' / '+list.length+`<button onclick="shadow(1)">Sau →</button></div><div class="big">`+esc(target.simplified)+`</div><h2 id="roman">`+esc(target.pinyin)+`</h2><button onclick="showPin=!showPin;$('roman').hidden=!showPin">Ẩn / hiện Pinyin</button><p>`+esc(target.hanViet)+'<br>'+esc(target.meaning||'')+`</p>
+<button class="primary" id="record" onclick="begin()">Nghe mẫu &amp; Đọc lại</button> <button disabled id="stop" onclick="finish(job)">Dừng</button><div><canvas id="meter" width="260" height="28"></canvas></div>
+<div class="row"><button id="sample" onclick="job?.audio?.pause();say(target.simplified)">Nghe lại giọng mẫu</button><button disabled id="mine" onclick="stopVoice();job.audio.currentTime=0;job.audio.play()">Nghe lại giọng của tôi</button></div>
+<p id="status" role="status"></p><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="55" cy="55" r="46" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 55 55)" fill="none" stroke="var(--accent)" stroke-width="9"/><text id="score" x="55" y="62" text-anchor="middle" fill="currentColor" font-size="22">—</text></svg><p id="heard"></p><div id="feedback"></div><p>Điểm nhận dạng nhanh không đo chính xác thanh điệu. Nhập khóa Gemini trong Cài đặt để nhận góp ý chi tiết.</p></section>`
+$('roman').hidden=!showPin
+}
+function release(j){
+j.stream?.getTracks().forEach(t=>t.stop())
+cancelAnimationFrame(j.frame);clearTimeout(j.limit)
+if(j.ctx?.state!=='closed')j.ctx?.close().catch(()=>{})
+}
+function cancelJob(){
+let j=job;job=null
+if(!j)return
+j.abort.abort();j.audio?.pause();if(j.url)URL.revokeObjectURL(j.url)
+try{j.rec?.abort()}catch{}
+if(j.mr?.state==='recording')j.mr.stop()
+release(j)
+}
+async function begin(){
+clean()
+let j=job={abort:new AbortController(),chunks:[],text:'',conf:0}
+$('record').disabled=$('sample').disabled=true;$('mine').disabled=true
+$('score').textContent='—';$('arc').setAttribute('stroke-dasharray','0 100')
+$('feedback').textContent=$('heard').textContent=''
+$('status').textContent='Đang chuẩn bị mic…'
+try{
+j.ctx=new AudioContext();await j.ctx.resume()
+if(job!==j)return
+j.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+if(job!==j)return release(j)
+j.mr=new MediaRecorder(j.stream)
+j.mr.ondataavailable=e=>{if(e.data.size)j.chunks.push(e.data)}
+j.mr.onstop=()=>{if(job===j)assess(j)}
+j.mr.onerror=()=>failure(j)
+$('status').textContent='Đang đọc mẫu…'
+say(target.simplified,()=>{
+if(job!==j)return
+stopVoice()
+let c=j.ctx,o=c.createOscillator(),g=c.createGain()
+g.gain.value=.055;o.frequency.value=760;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.12)
+setTimeout(()=>{if(job===j)try{listen(j)}catch{failure(j)}},210)
+})
+}catch{failure(j)}
+}
+function failure(j){
+if(job!==j)return
+cancelJob();$('status').textContent='Không ghi được. Kiểm tra quyền mic và hỗ trợ MediaRecorder.'
+$('record').disabled=$('sample').disabled=false;$('stop').disabled=true
+}
+function listen(j){
+let c=j.ctx,node=c.createAnalyser()
+c.createMediaStreamSource(j.stream).connect(node)
+j.mr.start()
+$('stop').disabled=false;$('status').textContent='Đang ghi âm…'
+let R=window.SpeechRecognition||window.webkitSpeechRecognition
+if(R)try{
+let r=j.rec=new R()
+r.lang='zh-CN';r.continuous=true
+j.ready=new Promise(resolve=>r.onend=resolve)
+r.onerror=()=>{}
+r.onresult=e=>{
+if(job!==j)return
+let results=Array.from(e.results)
+j.text=results.map(a=>a[0].transcript).join('')
+j.conf=results.at(-1)[0].confidence
+$('heard').textContent='Máy nghe được “'+j.text+'”'
+}
+r.start()
+}catch{j.ready=null}
+let data=new Float32Array(node.fftSize),paint=$('meter').getContext('2d'),last=0
+j.limit=setTimeout(()=>finish(j),8000)
+function frame(){
+if(job!==j||j.finished)return
+node.getFloatTimeDomainData(data)
+let level=Math.sqrt(data.reduce((a,x)=>a+x*x,0)/data.length)
+paint.clearRect(0,0,260,28);paint.fillStyle='#8066ff';paint.fillRect(0,10,Math.min(260,level*2200),8)
+if(level>.018){
+if(!last){clearTimeout(j.limit);j.limit=setTimeout(()=>finish(j),Math.max(0,20000-performance.now()+start))}
+last=performance.now()
+}
+if(last&&performance.now()-last>1500)return finish(j)
+j.frame=requestAnimationFrame(frame)
+}
+let start=performance.now();frame()
+}
+function finish(j){
+if(!j||j.finished)return
+j.finished=true
+try{j.rec?.stop()}catch{}
+if(j.mr.state==='recording')j.mr.stop()
+release(j);$('stop').disabled=true;$('status').textContent='Đang chấm…'
+}
+function similarity(x,y){
+let clean=s=>Array.from(s.replace(/[\p{P}\s]/gu,'')),a=clean(x),b=clean(y)
+let row=Array.from({length:b.length+1},(_,i)=>i)
+a.forEach((c,i)=>{
+let next=[i+1]
+b.forEach((d,k)=>next.push(Math.min(row[k]+(c!==d),row[k+1]+1,next[k]+1)))
+row=next
+})
+return 1-row.at(-1)/Math.max(a.length,b.length,1)
+}
+async function wav(blob){
+let c=new AudioContext(),buffer
+try{buffer=await c.decodeAudioData(await blob.arrayBuffer())}finally{await c.close()}
+let off=new OfflineAudioContext(1,Math.ceil(buffer.duration*16000),16000),src=off.createBufferSource()
+src.buffer=buffer;src.connect(off.destination);src.start()
+let samples=(await off.startRendering()).getChannelData(0),bytes=new Uint8Array(44+samples.length*2),d=new DataView(bytes.buffer)
+function label(i,s){bytes.set(new TextEncoder().encode(s),i)}
+label(0,'RIFF');label(8,'WAVEfmt ');label(36,'data')
+for(let [i,v] of [[4,bytes.length-8],[16,16],[24,16000],[28,32000],[40,bytes.length-44]])d.setUint32(i,v,true)
+for(let [i,v] of [[20,1],[22,1],[32,2],[34,16]])d.setUint16(i,v,true)
+samples.forEach((x,i)=>d.setInt16(44+i*2,Math.max(-32768,Math.min(32767,x*32768)),true))
+let s=''
+for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192))
+return btoa(s)
+}
+async function gemini(j,blob){
+let fields=['toneFeedback','phonemeFeedback','tip'],data=await wav(blob)
+if(job!==j)throw Error()
+let timeout=setTimeout(()=>j.abort.abort(),30000)
+try{
+let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(state.model)+':generateContent',{
+method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':state.key},signal:j.abort.signal,
+body:JSON.stringify({contents:[{parts:[{text:'Chấm phát âm Quan thoại 0–100 cho '+target.simplified+' ('+target.pinyin+'). Nhận xét thanh điệu, âm và mẹo sửa bằng tiếng Việt. Nếu không nghe thấy lời nói, cho 0.'},{inline_data:{mime_type:'audio/wav',data}}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{score:{type:'NUMBER'},...Object.fromEntries(fields.map(k=>[k,{type:'STRING'}]))},required:['score',...fields]}}})})
+if(!res.ok)throw Error('HTTP '+res.status+' · kiểm tra khóa, model và hạn mức')
+let obj=JSON.parse((await res.json()).candidates[0].content.parts[0].text)
+if(!Number.isFinite(obj.score)||fields.some(k=>typeof obj[k]!=='string'||!obj[k].trim()))throw Error()
+return [obj.score,fields.map(k=>obj[k]).join('\n')]
+}finally{clearTimeout(timeout)}
+}
+async function assess(j){
+release(j)
+let blob=new Blob(j.chunks,{type:j.mr.mimeType})
+j.url=URL.createObjectURL(blob);j.audio=new Audio(j.url)
+$('mine').disabled=$('sample').disabled=$('record').disabled=false
+let score,feedback='',msg=''
+if(state.key)try{
+;[score,feedback]=await gemini(j,blob);msg='Gemini'
+}catch(e){msg='Gemini gặp lỗi '+(e.message.startsWith('HTTP')?e.message:'mạng, âm thanh hoặc phản hồi không hợp lệ')+'. '}
+if(score===undefined){
+await Promise.race([j.ready,new Promise(r=>setTimeout(r,2000))])
+if(job!==j)return
+if(j.text.replace(/[\p{P}\s]/gu,'')){
+let sim=similarity(target.simplified,j.text)
+score=100*(j.conf>0?.85*sim+.15*j.conf:sim);msg+='Điểm nhận dạng nhanh'
+}else msg+=j.rec?'Không nhận dạng được lời nói để chấm.':'Trình duyệt không hỗ trợ chấm nhanh.'
+}
+if(job!==j)return
+try{j.rec?.abort()}catch{}
+$('status').textContent=msg;$('feedback').textContent=feedback
+if(score!==undefined){
+score=Math.round(Math.max(0,Math.min(100,score)))
+$('score').textContent=score+'%';$('arc').setAttribute('stroke-dasharray',score+' 100')
+state.scores.push(score);track()
+}
+}
+
+function settings(){
+if(tab===3)shadow()
+modal.innerHTML=`<div class="row"><h2 class="grow">Cài đặt</h2><button onclick="modal.close()">Đóng ×</button></div>
+<p>Đúng `+state.right+' · Sai '+state.wrong+'<br>Điểm phát âm gần đây · '+(state.scores.slice(-6).map(x=>x+'%').join(', ')||'Chưa có')+`</p>
+Tốc độ đọc <button id="slow" onclick="speed(.7)">0.7×</button> <button id="normal" onclick="speed(1)">1.0×</button><p><label><input id="auto" type="checkbox" onchange="state.auto=this.checked;save()"> Tự động chấm thẻ ôn tập</label></p>
+<h2>Gemini · tùy chọn</h2><small>Khóa lưu trên trình duyệt này. Khi có khóa, bản ghi được gửi đến Google để chấm điểm.</small><div class="row"><input class="grow" type="password" id="key" autocomplete="off" placeholder="Khóa API"><button onclick="$('key').type=$('key').type==='text'?'password':'text'">Hiện / ẩn</button></div>
+<label>Model <input id="model"></label><br><button class="primary" onclick="storeKey()">Lưu</button> <button onclick="$('key').value='';storeKey()">Xóa khóa</button>
+<h2>Dữ liệu</h2><button onclick="download(false)">Xuất dữ liệu JSON</button> <button onclick="$('file').click()">Nhập dữ liệu JSON</button><input hidden type="file" id="file" accept=".json" onchange="importData(this.files[0])"><button onclick="download(true)">Tải file mẫu JSON</button> <button class="bad" onclick="resetProgress()">Xóa tiến độ</button><p id="message" role="status"></p>`
+$('key').value=state.key;$('model').value=state.model;$('auto').checked=state.auto
+speed(state.rate);modal.showModal()
+}
+function speed(x){state.rate=x;save();$('slow').className=x===.7?'active':'';$('normal').className=x===1?'active':''}
+function storeKey(){state.key=$('key').value.trim();state.model=$('model').value.trim()||'gemini-2.5-flash';save();$('message').textContent='Đã cập nhật Gemini.'}
+function resetProgress(){
+if(confirm('Xóa toàn bộ lịch ôn, chuỗi ngày và lịch sử điểm?')){
+Object.assign(state,{...defaults,cards:{},scores:[]});save();go(tab);modal.close()
+}
+}
+function download(sample){
+let progress=Object.fromEntries(Object.keys(defaults).map(k=>[k,state[k]]))
+let a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([JSON.stringify(sample?{words:words.slice(0,2)}:{words,progress},null,2)],{type:'application/json'}))
+a.download=sample?'mau.json':'am-han.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+async function importData(file){
+if(!file)return
+try{
+let obj=JSON.parse(await file.text()),list=Array.isArray(obj)?obj:obj.words
+if(!Array.isArray(list))throw Error()
+let seen=new Set(words.map(id)),added=[]
+for(let row of list){
+if(!row||typeof row!=='object')continue
+let keys=Object.keys(words[0])
+if(keys.some(k=>typeof row[k]!=='string'||!row[k].trim()||row[k].length>150))continue
+let w=Object.fromEntries(keys.map(k=>[k,row[k].trim().normalize('NFC')]))
+w.pinyin=w.pinyin.toLowerCase().replace(/\s+/g,' ')
+if(!/^\p{Script=Han}+$/u.test(w.simplified)||!/^\p{Script=Han}+$/u.test(w.shinjitai)||!/^[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ ]+$/.test(w.pinyin)||w.pinyin.split(' ').length!==[...w.simplified].length||seen.has(id(w)))continue
+if(!rules.includes(w.ruleTag))w.ruleTag=rules.at(-1)
+seen.add(id(w));added.push(w)
+}
+for(let w of added){words.push(w);state.extra.push(w)}
+let p=obj.progress
+if(p&&typeof p==='object'){
+for(let k of Object.keys(defaults))if(typeof defaults[k]==='number'&&Number.isSafeInteger(p[k])&&p[k]>=0)state[k]=p[k]
+if(Array.isArray(p.scores))state.scores=p.scores.filter(x=>Number.isFinite(x)&&x>=0&&x<=100)
+for(let [k,c] of Object.entries(p.cards||{})){
+if(!seen.has(k)||!c)continue
+let {due,n,ease,interval}=c
+if([due,n,ease,interval].every(x=>Number.isFinite(x)&&x>=0)&&ease>=1.3)state.cards[k]={due,n,ease,interval}
+}
+}
+save();go(tab);$('message').textContent='Đã thêm '+added.length+' mục, bỏ qua '+(list.length-added.length)+' mục.'
+}catch{$('message').textContent='Không đọc được tệp. Hãy kiểm tra định dạng JSON theo mẫu.'}
+$('file').value=''
+}
+window.addEventListener('pagehide',clean)
+save();go(0)
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script></html>
