@@ -162,6 +162,7 @@ const sentences=`我爱中国|wǒ ài zhōng guó|ngã ái trung quốc|Tôi yê
 const defaults={cards:{},scores:[],right:0,wrong:0,chain:0,days:0,last:0}
 let state={...defaults,extra:[],auto:true,rate:1,model:'gemini-2.5-flash',key:''}
 try{Object.assign(state,JSON.parse(localStorage.amhan||'{}'))}catch{}
+{let m=location.hash.match(/^#key=([^&]+)/);if(m){state.key=decodeURIComponent(m[1]).trim();history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{$('notice').textContent='✓ Đã tự động lưu khóa Gemini vào trình duyệt này.'},50)}}
 words.push(...state.extra)
 const id=w=>w.simplified+'|'+w.pinyin,today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
 function save(){
@@ -481,14 +482,24 @@ if(tab===3)shadow()
 modal.innerHTML=`<div class="row"><h2 class="grow">Cài đặt</h2><button onclick="modal.close()">Đóng ×</button></div>
 <p>Đúng `+state.right+' · Sai '+state.wrong+'<br>Điểm phát âm gần đây · '+(state.scores.slice(-6).map(x=>x+'%').join(', ')||'Chưa có')+`</p>
 Tốc độ đọc <button id="slow" onclick="speed(.7)">0.7×</button> <button id="normal" onclick="speed(1)">1.0×</button><p><label><input id="auto" type="checkbox" onchange="state.auto=this.checked;save()"> Tự động chấm thẻ ôn tập</label></p>
-<h2>Gemini · tùy chọn</h2><small>Khóa lưu trên trình duyệt này. Khi có khóa, bản ghi được gửi đến Google để chấm điểm.</small><div class="row"><input class="grow" type="password" id="key" autocomplete="off" placeholder="Khóa API"><button onclick="$('key').type=$('key').type==='text'?'password':'text'">Hiện / ẩn</button></div>
-<label>Model <input id="model"></label><br><button class="primary" onclick="storeKey()">Lưu</button> <button onclick="$('key').value='';storeKey()">Xóa khóa</button>
+<h2>Gemini · tùy chọn</h2><small>Khóa chỉ lưu cục bộ trên trình duyệt này (không đưa lên GitHub). <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">Lấy khóa miễn phí tại Google AI Studio ↗</a></small><div class="row"><input class="grow" type="password" id="key" autocomplete="off" placeholder="Dán khóa API (AIza...)"><button onclick="$('key').type=$('key').type==='text'?'password':'text'">Hiện / ẩn</button></div>
+<label>Model <input id="model"></label><br><button class="primary" onclick="storeKey()">Lưu</button> <button onclick="testKey()">Kiểm tra khóa</button> <button onclick="$('key').value='';storeKey()">Xóa khóa</button>
 <h2>Dữ liệu</h2><button onclick="download(false)">Xuất dữ liệu JSON</button> <button onclick="$('file').click()">Nhập dữ liệu JSON</button><input hidden type="file" id="file" accept=".json" onchange="importData(this.files[0])"><button onclick="download(true)">Tải file mẫu JSON</button> <button class="bad" onclick="resetProgress()">Xóa tiến độ</button><p id="message" role="status"></p>`
 $('key').value=state.key;$('model').value=state.model;$('auto').checked=state.auto
 speed(state.rate);modal.showModal()
 }
 function speed(x){state.rate=x;save();$('slow').className=x===.7?'active':'';$('normal').className=x===1?'active':''}
 function storeKey(){state.key=$('key').value.trim();state.model=$('model').value.trim()||'gemini-2.5-flash';save();$('message').textContent='Đã cập nhật Gemini.'}
+async function testKey(){
+storeKey()
+if(!state.key){$('message').textContent='Vui lòng dán khóa API (AIza...) trước.';return}
+$('message').textContent='Đang kiểm tra kết nối Gemini…'
+try{
+let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(state.model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':state.key},body:JSON.stringify({contents:[{parts:[{text:'OK'}]}],generationConfig:{maxOutputTokens:4}})})
+if(!res.ok){let err='';try{err=(await res.json()).error?.message||''}catch{};$('message').textContent='✗ Lỗi HTTP '+res.status+(err?' · '+err:'');return}
+$('message').textContent='✓ Kết nối thành công ('+state.model+') — sẵn sàng chấm phát âm!'
+}catch(e){$('message').textContent='✗ Không kết nối được tới Google API. Kiểm tra mạng.'}
+}
 function resetProgress(){
 if(confirm('Xóa toàn bộ lịch ôn, chuỗi ngày và lịch sử điểm?')){
 Object.assign(state,{...defaults,cards:{},scores:[]});save();go(tab);modal.close()
